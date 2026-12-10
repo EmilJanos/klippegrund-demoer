@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Ikon from "./Ikon";
 
 // Kontaktformular til demoen. Den sender ikke noget: efter tjek af felterne vises en besked om, at det er en demo.
@@ -11,23 +11,22 @@ export default function KontaktFormular({ emner, forvalgt }: { emner: string[]; 
   const [emne, setEmne] = useState(forvalgt && emner.includes(forvalgt) ? forvalgt : emner[0]);
   const [fejl, setFejl] = useState<Fejl>({});
   const [sendt, setSendt] = useState(false);
-  // Formularen er foldet sammen til en lille knap (Emil 27. nov.). Kommer man med et emne fra Ydelser, står den åben.
-  const [aaben, setAaben] = useState(!!forvalgt);
+  // Emnerne ligger i en lille menu, der folder ud ved klik (Emil 27. nov.)
+  const [menu, setMenu] = useState(false);
+  const menuRef = useRef<HTMLFieldSetElement>(null);
 
-  if (!aaben) {
-    return (
-      <button type="button" className="tm-formular-aabn" aria-expanded={false} aria-controls="tm-formular" onClick={() => setAaben(true)}>
-        <span className="tm-formular-aabn-ikon">
-          <Ikon navn="mail" size={20} />
-        </span>
-        <span>
-          <strong>Skriv til os</strong>
-          <span>Svar senest næste hverdag</span>
-        </span>
-        <span className="tm-formular-aabn-plus" aria-hidden="true">+</span>
-      </button>
-    );
-  }
+  useEffect(() => {
+    if (!menu) return;
+    const luk = (e: MouseEvent | KeyboardEvent) => {
+      if (e instanceof KeyboardEvent ? e.key === "Escape" : !menuRef.current?.contains(e.target as Node)) setMenu(false);
+    };
+    document.addEventListener("mousedown", luk);
+    document.addEventListener("keydown", luk);
+    return () => {
+      document.removeEventListener("mousedown", luk);
+      document.removeEventListener("keydown", luk);
+    };
+  }, [menu]);
 
   function send(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -63,13 +62,31 @@ export default function KontaktFormular({ emner, forvalgt }: { emner: string[]; 
   }
 
   return (
-    <form id="tm-formular" className="tm-formular tm-formular-ud" noValidate onSubmit={send}>
-      <fieldset className="tm-emner">
-        <legend>Hvad drejer det sig om?</legend>
-        <div>
+    <form className="tm-formular" noValidate onSubmit={send}>
+      <fieldset className="tm-emner tm-emnemenu" ref={menuRef}>
+        <legend id="tm-emne-titel">Hvad drejer det sig om?</legend>
+        <button
+          type="button"
+          className="tm-emnemenu-knap"
+          aria-expanded={menu}
+          aria-controls="tm-emne-liste"
+          aria-describedby="tm-emne-titel"
+          onClick={() => setMenu((m) => !m)}
+        >
+          <span>{emne}</span>
+          <span className="tm-emnemenu-pil" aria-hidden="true" />
+        </button>
+        <div id="tm-emne-liste" className="tm-emnemenu-liste" hidden={!menu}>
           {emner.map((x) => (
-            <label key={x} className="tm-emne">
-              <input type="radio" name="emne" value={x} checked={emne === x} onChange={() => setEmne(x)} />
+            <label key={x} className="tm-emnemenu-valg">
+              <input
+                type="radio"
+                name="emne"
+                value={x}
+                checked={emne === x}
+                onChange={() => setEmne(x)}
+                onClick={() => setMenu(false)}
+              />
               <span>{x}</span>
             </label>
           ))}
