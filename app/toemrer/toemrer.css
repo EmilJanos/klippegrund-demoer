@@ -2200,75 +2200,120 @@ main:not(:has(.tm-afslutning)) + .tm-footer .tm-footer-gitter {
   outline: none;
 }
 
-/* Kontaktformularen er foldet sammen til en lille knap og foldes ud ved klik (Emil 27. nov.) */
-.tm-formular-aabn {
+/* Emnerne i kontaktformularen ligger i en lille menu, der folder ud ved klik (Emil 27. nov.) */
+.tm-emnemenu {
+  position: relative;
+}
+
+.tm-emnemenu-knap {
   display: flex;
   align-items: center;
-  gap: 16px;
+  justify-content: space-between;
+  gap: 12px;
   width: 100%;
-  padding: 18px 22px;
-  border: 1px solid var(--linje);
-  border-radius: var(--radius-stor);
-  background: var(--hvid);
+  min-height: 52px;
+  padding: 14px 16px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-lille);
+  background: var(--papir);
   color: inherit;
   font: inherit;
+  font-size: 1rem;
   text-align: left;
   cursor: pointer;
-  transition: border-color 0.2s, transform 0.2s;
+  transition: border-color 0.2s;
 }
 
-.tm-formular-aabn:hover {
-  border-color: var(--eg);
-  transform: translateY(-2px);
+.tm-emnemenu-knap:hover,
+.tm-emnemenu-knap[aria-expanded="true"] {
+  border-color: var(--blaek);
 }
 
-.tm-formular-aabn-ikon {
-  display: grid;
-  place-items: center;
+.tm-emnemenu-knap:focus-visible {
+  outline: 2px solid var(--blaek);
+  outline-offset: 3px;
+}
+
+/* Lille pil, der vender, når menuen er åben */
+.tm-emnemenu-pil {
   flex: none;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: var(--moerk);
-  color: var(--papir);
+  width: 9px;
+  height: 9px;
+  margin-top: -4px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 0.25s var(--ud);
 }
 
-.tm-formular-aabn > span:nth-child(2) {
+.tm-emnemenu-knap[aria-expanded="true"] .tm-emnemenu-pil {
+  margin-top: 4px;
+  transform: rotate(-135deg);
+}
+
+.tm-emner > .tm-emnemenu-liste {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
   display: grid;
   gap: 2px;
-  flex: 1;
+  padding: 6px;
+  border: 1px solid var(--linje);
+  border-radius: var(--radius-lille);
+  background: var(--hvid);
+  box-shadow: 0 18px 40px -18px rgba(42, 26, 18, 0.35);
+  animation: tm-fold-ud 0.25s var(--ud);
 }
 
-.tm-formular-aabn strong {
-  font-weight: 600;
-  font-size: 1.0625rem;
+.tm-emner > .tm-emnemenu-liste[hidden] {
+  display: none;
 }
 
-.tm-formular-aabn > span:nth-child(2) > span {
-  font-size: 0.875rem;
-  color: var(--daempet);
+.tm-emnemenu-valg {
+  position: relative;
 }
 
-.tm-formular-aabn-plus {
-  flex: none;
-  font-size: 1.75rem;
-  line-height: 1;
-  font-weight: 300;
+.tm-emnemenu-valg input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
 }
 
-.tm-formular-ud {
-  animation: tm-fold-ud 0.35s ease-out;
+.tm-emnemenu-valg span {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 8px;
+  font-size: 0.9375rem;
+  transition: background 0.15s;
+}
+
+.tm-emnemenu-valg:hover span,
+.tm-emnemenu-valg input:focus-visible + span {
+  background: var(--papir);
+}
+
+.tm-emnemenu-valg input:checked + span {
+  background: var(--blaek);
+  color: var(--papir);
 }
 
 @keyframes tm-fold-ud {
   from {
     opacity: 0;
-    transform: translateY(-8px);
+    transform: translateY(-6px);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .tm-formular-ud {
+  .tm-emnemenu-liste {
     animation: none;
   }
 }
