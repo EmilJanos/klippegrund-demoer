@@ -668,3 +668,7 @@
 .sl [data-side="menu"] .sl-vand dt { font-family: inherit; font-size: inherit; margin: 0; }
 .sl [data-side="menu"] .sl-vand dd { display: block; }
 .sl [data-side="menu"] .sl-drikkepar .sl-form-glas { width: min(100%, 11rem); }
+
+/* Ølbilledet i tøndeform, lige så højt som flasken og vandglasset (Emil 15. dec.) */
+.sl-form-toende { aspect-ratio: 0.8; clip-path: url(#sl-toende); }
+.sl [data-side="menu"] .sl-drikkepar .sl-form-toende { width: min(100%, 16.5rem); flex: none; }
