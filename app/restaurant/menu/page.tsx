@@ -70,7 +70,7 @@ export default function Menu() {
             <dl>{menuer.map((m) => <div key={m.navn}><dt>{m.navn}</dt><dd>{m.vin.toLocaleString("da-DK")} kr.</dd></div>)}</dl>
           </section>
           <section aria-labelledby="oelmenu">
-            <div className="sl-figur sl-form-glas" data-vis>
+            <div className="sl-figur sl-form-toende" data-vis>
               <Medie foto="menu-oel.jpg" alt="Et glas mørk juleøl ved vinduet" />
             </div>
             <h3 id="oelmenu">Ølmenu</h3>
