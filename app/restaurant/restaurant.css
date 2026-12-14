@@ -608,7 +608,7 @@
 @media (max-width: 720px) { .sl .sl-hold-hero { aspect-ratio: 4 / 3; } .sl .sl-hold-tekst p { margin-left: 0; } }
 
 /* Sidefodens navn (Emil 14. dec.): lysere salt og zoomet ud, så flere saltkorn ses i bogstaverne */
-.sl-footer-ord.har-foto { filter: brightness(1.75) contrast(1.1); background-size: 55% auto; background-repeat: repeat; }
+.sl-footer-ord.har-foto { filter: brightness(1.75) contrast(1.1); background-size: clamp(200px, 28vw, 460px) auto; background-repeat: repeat; }
 
 /* Book bord-formularen løftet (Emil 14. dec., emil-design-eng): menukort-stil med små versal-etiketter,
    felter som en streg og serif i felterne. Udgave B (.sl-formular-moerk) lægger den på blæk-plade. */
@@ -650,3 +650,21 @@
 }
 .sl [data-side="bord"] .sl-formular-moerk option { color: var(--blaek); }
 .sl [data-side="bord"] .sl-formular-moerk .sl-knap { background: var(--kalk); border-color: var(--kalk); color: var(--blaek) !important; }
+
+/* Drikkevarer (Emil 14. dec.): ølmenu som tredje kolonne og en kort liste med sodavand og vand */
+.sl [data-side="menu"] .sl-drikkepar { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(32px, 5vw, 72px); }
+.sl [data-side="menu"] .sl-vand { margin-top: clamp(48px, 6vw, 80px); padding-top: 32px; border-top: 1px solid rgba(246, 242, 234, 0.22); }
+.sl [data-side="menu"] .sl-vand dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px clamp(32px, 5vw, 72px); margin: 20px 0 0; }
+.sl [data-side="menu"] .sl-vand dl div { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid rgba(246, 242, 234, 0.22); }
+.sl [data-side="menu"] .sl-vand dt, .sl [data-side="menu"] .sl-vand dd { margin: 0; }
+.sl [data-side="menu"] .sl-vand small { display: block; opacity: 0.65; font-size: 0.8rem; }
+.sl [data-side="menu"] .sl-vand dd { font-variant-numeric: tabular-nums; white-space: nowrap; }
+@media (max-width: 900px) {
+  .sl [data-side="menu"] .sl-drikkepar, .sl [data-side="menu"] .sl-vand dl { grid-template-columns: minmax(0, 1fr); }
+}
+.sl [data-side="menu"] .sl-vand dl { max-width: none; }
+.sl [data-side="menu"] .sl-vand dl > div + div { margin-top: 0; }
+.sl [data-side="menu"] .sl-vand dl div { align-items: baseline; }
+.sl [data-side="menu"] .sl-vand dt { font-family: inherit; font-size: inherit; margin: 0; }
+.sl [data-side="menu"] .sl-vand dd { display: block; }
+.sl [data-side="menu"] .sl-drikkepar .sl-form-glas { width: min(100%, 11rem); }

@@ -60,7 +60,7 @@ export const forsideRetter = retter.map((r) => r.id === "det-soede" ? {
 export const osTo = {
   overskrift: "Mai og *Jonas*",
   tekst: [
-    "Mai voksede op over sin mors køkken i Hanoi. Jonas lærte at skænke vin i Bordeaux. De mødtes i et køkken i København og åbnede Saltlys i 2019 i en gammel købmandsbutik i Aarhus. Her laver Mai mad med varme, god sovs og gavmilde portioner.",
+    "Mai voksede op i sin mors køkken i Hanoi. Jonas lærte at skænke vin i Bordeaux. De mødtes i et køkken i København og åbnede Saltlys i 2019 i en gammel købmandsbutik i Aarhus. Her laver Mai mad med varme, god sovs og gavmilde portioner.",
     "Mai står for køkkenet, Jonas for vinen og velkomsten. Sammen med kokke, tjenere og opvaskere er vi en tæt kerne. Vi spiser sammen før service og passer på hinanden og vores gæster.",
   ],
 };
@@ -85,9 +85,9 @@ export const aftensMenu = [
 ];
 
 export const menuer = [
-  { navn: "Saltlys Flamme", serveringer: 7, pris: 1700, vin: 650, juice: 425, retter: aftensMenu },
+  { navn: "Saltlys Flamme", serveringer: 7, pris: 1700, vin: 650, oel: 550, juice: 425, retter: aftensMenu },
   {
-    navn: "Saltlys Glød", serveringer: 5, pris: 1200, vin: 450, juice: 295,
+    navn: "Saltlys Glød", serveringer: 5, pris: 1200, vin: 450, oel: 400, juice: 295,
     retter: [1, 2, 5, 6, 7].map((nummer) => aftensMenu[nummer - 1]),
   },
 ];
@@ -98,6 +98,12 @@ export const menuside = {
   vin: [
     "Jonas henter naturvin hos små vinbønder, han kender fra sine år i Frankrig.",
     "Når Mai skifter en ret, smager de sammen, til de har fundet glasset til.",
+  ],
+  oel: "Specialøl brygget lokalt her i Aarhus, valgt til hver ret. I december med juleøl og en lille snaps til anden.",
+  vand: [
+    { navn: "Hjemmelavet sodavand", tekst: "hyldeblomst, rabarber eller ingefær", pris: 65 },
+    { navn: "Danskvand", tekst: "Perrier", pris: 45 },
+    { navn: "Husets vand", tekst: "stille eller med brus, smagt til med citronverbena", pris: 40 },
   ],
   allergier: "Skriv gerne om dine allergier, når du booker, så taler vi menuen igennem med dig.",
 };
