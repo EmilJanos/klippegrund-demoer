@@ -25,9 +25,9 @@ export default function Kontakt() {
           <div className="sl-figur sl-form-lampe" data-vis>
             <Medie foto="facade-2.jpg" alt="Lys fra lampen over døren og et kig ind gennem ruden fra Saltgade" />
           </div>
-          <h2>På vej til os</h2>
-          <p>Tag bussen ind til midtbyen og gå det sidste stykke gennem Latinerkvarteret.</p>
-          <p>Kommer du i bil, så stil den i et p-hus i midtbyen og fortsæt til fods.</p>
+          <h2>Find vej til os</h2>
+          <p>Tag bussen til midtbyen, og gå det sidste stykke gennem Latinerkvarteret.</p>
+          <p>Kommer du i bil, så parker i et af p-husene i midtbyen. Turen ad brostenene er en god start på aftenen.</p>
         </section>
       </div>
     </main>
