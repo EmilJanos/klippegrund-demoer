@@ -13,6 +13,9 @@ export default function Oversigt() {
         <li>
           <Link href="/frisoer">Demo 2: frisør</Link>
         </li>
+        <li>
+          <Link href="/restaurant">Demo 3: restaurant</Link>
+        </li>
       </ul>
     </main>
   );

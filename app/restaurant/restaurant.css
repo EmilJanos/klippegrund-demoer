@@ -1,0 +1,652 @@
+/* Demo 3: Saltlys, v4 (12. dec.). Lys base med kraft: kalkhvid, dyb blæk-blå og chili-rød (Emil 10. dec.).
+   Emil 12. dec.: v3 var for basic. Nu bærer billederne siden som hos referencerne
+   (Falsled Kro, Graziano, Silberbauers): fuldskærmsvideo, store billedflader, tynd elegant serif,
+   meget luft og få greb. Chili-rød bruges sparsomt. Alt er scoped under .sl. */
+.sl {
+  --kalk: #f6f2ea;
+  --kalk-2: #ece4d6;
+  --blaek: #17233f;
+  --blaek-dyb: #0f1729;
+  --chili: #c93a22;
+  --chili-lys: #ff7a5c;
+  --tekst: #17233f;
+  --daemp: #5d6273;
+  --streg: rgba(23, 35, 63, 0.14);
+  --ramme: min(1360px, calc(100% - 64px));
+  --hh: 84px;
+  --let: cubic-bezier(0.22, 1, 0.36, 1);
+  background: var(--kalk);
+  color: var(--tekst);
+  font-family: var(--sl-sans), system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+.sl *, .sl *::before, .sl *::after { box-sizing: border-box; }
+.sl a { color: inherit; }
+.sl h1, .sl h2, .sl h3 { font-family: var(--sl-serif), Georgia, serif; font-weight: 300; line-height: 0.98; margin: 0; letter-spacing: -0.02em; }
+.sl h2 { font-size: clamp(2.6rem, 5.2vw, 5rem); }
+.sl em { font-style: italic; color: var(--chili); font-weight: 400; }
+.sl p > i, .sl dt > i { font-style: normal; opacity: 0.5; padding: 0 0.4em; }
+.sl figure { margin: 0; }
+.sl :focus-visible { outline: 2px solid var(--chili); outline-offset: 3px; }
+.sl-overlinje { font-size: 0.7rem; letter-spacing: 0.32em; text-transform: uppercase; font-weight: 500; color: var(--daemp); margin: 0 0 28px; }
+.sl-skjult { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.sl-spring { position: absolute; left: -9999px; }
+.sl-spring:focus { left: 16px; top: 16px; z-index: 99; background: var(--blaek); color: var(--kalk); padding: 8px 14px; }
+.sl-demobjaelke { background: var(--blaek-dyb); color: rgba(246, 242, 234, 0.8); font-size: 0.72rem; letter-spacing: 0.04em; text-align: center; padding: 7px 16px; position: relative; z-index: 21; }
+
+/* Header: ligger gennemsigtig oven på heroens video, får kalkhvid baggrund, når man ruller */
+.sl-header { position: sticky; top: 0; z-index: 20; height: var(--hh); display: flex; align-items: center; gap: 44px; padding: 0 max(32px, calc((100% - 1360px) / 2)); transition: background 0.5s, color 0.5s, box-shadow 0.5s; }
+.sl-header.er-rullet { background: rgba(246, 242, 234, 0.92); backdrop-filter: blur(14px); box-shadow: 0 1px 0 var(--streg); }
+.sl:has(.sl-hero) .sl-header:not(.er-rullet):not(.er-aaben) { color: var(--kalk); }
+.sl-logo { font-family: var(--sl-serif), serif; font-size: 1.9rem; font-weight: 400; text-decoration: none; margin-right: auto; letter-spacing: 0.01em; }
+.sl-nav { display: flex; gap: 38px; }
+.sl-nav a { text-decoration: none; font-size: 0.72rem; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; padding: 6px 0; background: linear-gradient(currentColor, currentColor) left bottom / 0 1px no-repeat; transition: background-size 0.4s var(--let); }
+.sl-nav a[aria-current] { background-size: 100% 1px; }
+.sl-nav-book, .sl-burger { display: none; }
+
+/* Knapper: tynd ramme, små versaler. Lys udgave til mørke flader */
+.sl-knap { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 34px; border: 1px solid var(--blaek); background: var(--blaek); color: var(--kalk) !important; text-decoration: none; font-size: 0.72rem; font-weight: 500; letter-spacing: 0.26em; text-transform: uppercase; transition: background 0.35s, color 0.35s, border-color 0.35s; }
+.sl-knap-lys { background: transparent; border-color: rgba(246, 242, 234, 0.7); }
+.sl-knap-lille { min-height: 42px; padding: 0 22px; font-size: 0.66rem; background: transparent; color: inherit !important; border-color: currentColor; }
+.sl-bundknap { display: none; }
+.sl-pil { display: inline-block; font-size: 0.72rem; font-weight: 500; letter-spacing: 0.26em; text-transform: uppercase; text-decoration: none; padding-bottom: 6px; background: linear-gradient(currentColor, currentColor) left bottom / 100% 1px no-repeat; transition: background-size 0.5s var(--let); }
+.sl-pil::after { content: "→"; margin-left: 12px; display: inline-block; transition: transform 0.4s var(--let); }
+
+/* Medier. Mangler et foto endnu, vises en mørk, stemningsfuld flade i stedet for et hul */
+.sl-medie { display: block; width: 100%; height: 100%; object-fit: cover; }
+.sl-ph { position: relative; background: radial-gradient(ellipse 70% 60% at 38% 42%, rgba(222, 168, 112, 0.38), transparent 70%), radial-gradient(ellipse 40% 30% at 70% 70%, rgba(201, 58, 34, 0.18), transparent 70%), linear-gradient(160deg, #26304d, #0f1729 75%); }
+.sl-ph span { position: absolute; left: 14px; bottom: 12px; font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(246, 242, 234, 0.55); }
+.sl-ramme-billede { overflow: hidden; position: relative; background: var(--kalk-2); }
+.sl-ramme-billede .sl-medie { transition: transform 1.6s var(--let); }
+
+/* 1. Hero: video i fuld skærm, overskriften nede til venstre */
+.sl-hero { position: relative; height: 100svh; min-height: 620px; margin-top: calc(-1 * var(--hh)); color: var(--kalk); overflow: hidden; background: var(--blaek-dyb); }
+.sl-hero-medie { position: absolute; inset: 0; }
+.sl-hero-medie::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(15, 23, 41, 0.45) 0%, rgba(15, 23, 41, 0) 28%, rgba(15, 23, 41, 0) 45%, rgba(15, 23, 41, 0.72) 100%); }
+.sl-hero-medie .sl-ph span { left: auto; right: 32px; bottom: auto; top: calc(var(--hh) + 20px); }
+.sl-hero-indhold { position: absolute; left: 0; right: 0; bottom: 0; width: var(--ramme); margin: 0 auto; padding-bottom: clamp(40px, 7vh, 80px); }
+.sl-hero-over { font-size: 0.7rem; letter-spacing: 0.32em; text-transform: uppercase; margin: 0 0 26px; opacity: 0.85; }
+.sl-hero h1 { font-size: clamp(3.6rem, 11vw, 11.5rem); line-height: 0.9; letter-spacing: -0.035em; }
+.sl-hero h1 em { color: inherit; font-weight: 300; }
+.sl-hero-fod { display: flex; justify-content: space-between; align-items: end; gap: 40px; margin-top: 40px; padding-top: 28px; border-top: 1px solid rgba(246, 242, 234, 0.3); }
+.sl-hero-fod p { margin: 0; max-width: 360px; font-size: 0.98rem; opacity: 0.9; }
+
+.sl-linje { display: block; overflow: hidden; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+.sl-linje > span { display: block; }
+
+/* 2. Velkomst */
+.sl-intro { width: min(980px, calc(100% - 48px)); margin: 0 auto; padding: clamp(110px, 16vw, 210px) 0 clamp(90px, 12vw, 160px); text-align: center; }
+.sl-intro blockquote { margin: 0; font-family: var(--sl-serif), serif; font-weight: 300; font-size: clamp(1.9rem, 3.6vw, 3.25rem); line-height: 1.22; letter-spacing: -0.01em; text-wrap: balance; }
+.sl-signatur { font-family: var(--sl-serif), serif; font-style: italic; font-size: 1.5rem; color: var(--chili); margin: 40px 0 0; }
+
+/* 3. Stedet: skævt opslag */
+.sl-opslag { width: var(--ramme); margin: 0 auto; display: grid; grid-template-columns: 7fr 1fr 4fr; padding-bottom: clamp(100px, 14vw, 200px); }
+.sl-opslag-stor .sl-ramme-billede { aspect-ratio: 4 / 5; }
+.sl-opslag-side { grid-column: 3; padding-top: 34%; }
+.sl-opslag-lille .sl-ramme-billede { aspect-ratio: 4 / 5; }
+.sl-opslag-tekst { margin-top: 56px; }
+.sl-opslag-tekst h2 { font-size: clamp(2.2rem, 3.4vw, 3.3rem); }
+.sl-opslag-tekst p:last-child { color: var(--daemp); margin: 28px 0 0; max-width: 380px; }
+
+/* 4. Menukortet på blæk-blå bund */
+.sl-menukort { background: var(--blaek); color: var(--kalk); padding: clamp(100px, 12vw, 170px) max(32px, calc((100% - 1360px) / 2)); display: grid; grid-template-columns: 5fr 6fr; gap: clamp(48px, 8vw, 130px); align-items: center; }
+.sl-aarring { aspect-ratio: 1; clip-path: url(#sl-aarring); }
+.sl-menukort-video p { font-family: var(--sl-serif), serif; font-style: italic; font-size: 1.15rem; opacity: 0.75; margin: 26px 0 0; max-width: 340px; }
+.sl-kort { background: var(--kalk); color: var(--blaek); padding: clamp(44px, 5vw, 72px) clamp(32px, 5vw, 76px); text-align: center; outline: 1px solid rgba(23, 35, 63, 0.2); outline-offset: -14px; box-shadow: 0 40px 80px rgba(0, 0, 0, 0.35); }
+.sl-kort-top { font-size: 0.64rem; letter-spacing: 0.32em; text-transform: uppercase; color: var(--daemp); margin: 0 0 18px; }
+.sl-kort h2 { font-size: clamp(2.4rem, 4vw, 3.6rem); font-style: italic; }
+.sl-kort ol { list-style: none; margin: 40px 0; padding: 0; }
+.sl-kort li { padding: 14px 0; font-size: 0.85rem; color: var(--daemp); }
+.sl-kort li + li { background: radial-gradient(circle, var(--chili) 1.5px, transparent 2px) center top / 4px 4px no-repeat; }
+.sl-kort li span { display: block; font-family: var(--sl-serif), serif; font-size: 1.55rem; line-height: 1.2; color: var(--blaek); font-weight: 400; }
+.sl-kort dl { margin: 0 0 36px; padding-top: 28px; border-top: 1px solid var(--streg); }
+.sl-kort dl div { display: flex; justify-content: center; gap: 14px; align-items: baseline; margin: 6px 0; }
+.sl-kort dt { font-size: 0.68rem; letter-spacing: 0.22em; text-transform: uppercase; }
+.sl-kort dd { margin: 0; font-family: var(--sl-serif), serif; font-size: 1.6rem; color: var(--chili); font-variant-numeric: lining-nums; }
+.sl-kort-lille dt { color: var(--daemp); letter-spacing: 0.16em; }
+
+/* 5. Fire retter i forskudt række */
+.sl-retter { width: var(--ramme); margin: 0 auto; padding: clamp(110px, 14vw, 200px) 0 clamp(80px, 10vw, 140px); }
+.sl-retter header { display: grid; grid-template-columns: 1fr 2fr; align-items: end; margin-bottom: 80px; }
+.sl-retter header .sl-overlinje { margin: 0; align-self: start; padding-top: 14px; }
+.sl-retter ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+.sl-retter li:nth-child(even) { margin-top: 120px; }
+.sl-retter .sl-ramme-billede { aspect-ratio: 3 / 4; }
+.sl-ret-gruppe { font-size: 0.66rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--daemp); margin: 22px 0 8px; }
+.sl-ret-gruppe span { font-family: var(--sl-serif), serif; font-style: italic; font-size: 1.1rem; letter-spacing: 0; text-transform: none; color: var(--chili); margin-right: 8px; }
+.sl-retter h3 { font-size: 1.6rem; line-height: 1.15; font-weight: 400; }
+
+/* 6. Os to: foto i fuld bredde, tekstfelt lagt ovenpå */
+.sl-ostoo { position: relative; padding-bottom: clamp(80px, 10vw, 140px); }
+.sl-ostoo-foto { height: min(92vh, 900px); overflow: hidden; }
+.sl-ostoo-tekst { position: relative; width: min(560px, calc(100% - 48px)); margin: -240px 0 0 max(32px, calc((100% - 1360px) / 2 + 8.33%)); background: var(--kalk); padding: clamp(40px, 5vw, 68px); }
+.sl-ostoo-tekst h2 { margin-bottom: 30px; }
+.sl-ostoo-tekst p:not(.sl-overlinje) { color: var(--daemp); margin: 0 0 18px; }
+.sl-ostoo-tekst .sl-pil { margin-top: 18px; }
+
+/* 7. Book bord og åbningstider */
+.sl-bord { width: var(--ramme); margin: 0 auto; display: grid; grid-template-columns: 5fr 1fr 6fr; align-items: center; padding: clamp(40px, 6vw, 80px) 0 clamp(120px, 14vw, 200px); }
+.sl-bord-foto .sl-ramme-billede { aspect-ratio: 4 / 5; }
+.sl-bord-tekst { grid-column: 3; }
+.sl-bord-tekst h2 { font-size: clamp(3.4rem, 7vw, 7rem); }
+.sl-bord-tekst > p:not(.sl-overlinje) { color: var(--daemp); margin: 26px 0 40px; }
+.sl-bord table { width: 100%; border-collapse: collapse; margin-bottom: 48px; }
+.sl-bord th, .sl-bord td { text-align: left; font-weight: 400; padding: 18px 0; border-top: 1px solid var(--streg); vertical-align: baseline; }
+.sl-bord tr:last-child th, .sl-bord tr:last-child td { border-bottom: 1px solid var(--streg); }
+.sl-bord th { font-family: var(--sl-serif), serif; font-size: 1.45rem; }
+.sl-bord td { text-align: right; font-variant-numeric: tabular-nums lining-nums; }
+.sl-bord td small { display: block; font-size: 0.74rem; color: var(--daemp); }
+.sl-bord .er-lukket { color: var(--daemp); }
+.sl-bord .er-lukket th { opacity: 0.6; }
+.sl-bord tr.er-idag th::after { content: "I dag"; margin-left: 14px; font-family: var(--sl-sans), sans-serif; font-size: 0.58rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--chili); border: 1px solid currentColor; padding: 3px 8px; vertical-align: middle; }
+
+/* Sidefod: navnet stort med foto i bogstaverne (bogstav-formen, gemt til denne demo) */
+.sl-footer { background: var(--blaek-dyb); color: var(--kalk); padding: 110px max(32px, calc((100% - 1360px) / 2)) 48px; overflow: hidden; }
+.sl-footer-gitter { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; }
+.sl-footer p { margin: 0 0 12px; font-size: 0.92rem; }
+.sl-footer span { opacity: 0.6; }
+.sl-footer a { text-decoration: none; }
+.sl-footer a:hover { color: var(--chili-lys); }
+.sl-footer nav { display: flex; flex-direction: column; gap: 8px; font-size: 0.92rem; }
+.sl-footer-titel { font-size: 0.64rem !important; letter-spacing: 0.3em; text-transform: uppercase; opacity: 0.55; margin-bottom: 22px !important; }
+.sl-footer-ord { font-family: var(--sl-serif), serif; font-weight: 300; font-size: clamp(6rem, 27vw, 25rem); line-height: 0.78; letter-spacing: -0.05em; margin: 90px 0 36px -0.05em; color: transparent; -webkit-text-stroke: 1px rgba(246, 242, 234, 0.3); background-size: cover; background-position: center; }
+.sl-footer-ord.har-foto { -webkit-text-stroke: 0; background-clip: text; -webkit-background-clip: text; }
+.sl-footer-lille { font-size: 0.64rem !important; letter-spacing: 0.2em; text-transform: uppercase; opacity: 0.5; }
+.sl-footer-lille a { text-decoration: underline; }
+
+/* Bevægelse. Alt er synligt uden JavaScript og står stille ved "mindre bevægelse" */
+@keyframes sl-maske { from { transform: translateY(105%); } to { transform: none; } }
+@keyframes sl-fade { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@keyframes sl-zoom { from { transform: scale(1.12); } to { transform: none; } }
+.sl-js .sl-linje > span { animation: sl-maske 1.4s var(--let) both; }
+.sl-js .sl-hero-medie { animation: sl-zoom 2.6s var(--let) both; }
+.sl-js .sl-hero-over, .sl-js .sl-hero-fod { animation: sl-fade 1.2s var(--let) 0.7s both; }
+.sl-js [data-vis] { opacity: 0; transform: translateY(32px); transition: opacity 1.1s ease, transform 1.1s var(--let); }
+.sl-js [data-vis].er-synlig { opacity: 1; transform: none; }
+/* Billeder åbner sig som et gardin nedefra */
+.sl-js [data-vis="gardin"] { opacity: 1; transform: none; }
+.sl-js [data-vis="gardin"] .sl-ramme-billede { clip-path: inset(100% 0 0 0); transition: clip-path 1.5s var(--let); }
+.sl-js [data-vis="gardin"] .sl-ramme-billede .sl-medie { transform: scale(1.15); }
+.sl-js [data-vis="gardin"].er-synlig .sl-ramme-billede { clip-path: inset(0 0 0 0); }
+.sl-js [data-vis="gardin"].er-synlig .sl-ramme-billede .sl-medie { transform: none; }
+.sl-js .sl-retter li:nth-child(2) .sl-ramme-billede { transition-delay: 0.1s; }
+.sl-js .sl-retter li:nth-child(3) .sl-ramme-billede { transition-delay: 0.2s; }
+.sl-js .sl-retter li:nth-child(4) .sl-ramme-billede { transition-delay: 0.3s; }
+/* Rolig parallakse, hvor browseren kan det */
+@supports (animation-timeline: view()) {
+  @keyframes sl-paral { from { transform: translateY(-8%) scale(1.12); } to { transform: translateY(8%) scale(1.12); } }
+  .sl-js .sl-ostoo-foto .sl-medie { animation: sl-paral linear both; animation-timeline: view(); }
+  .sl-js .sl-opslag-side { animation: sl-loeft linear both; animation-timeline: view(); animation-range: entry 0% exit 100%; }
+  @keyframes sl-loeft { from { transform: translateY(80px); } to { transform: translateY(-80px); } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sl-js .sl-linje > span, .sl-js .sl-hero-medie, .sl-js .sl-hero-over, .sl-js .sl-hero-fod, .sl-js .sl-ostoo-foto .sl-medie, .sl-js .sl-opslag-side { animation: none; }
+  .sl-js [data-vis], .sl-js [data-vis="gardin"] .sl-ramme-billede, .sl-js [data-vis="gardin"] .sl-medie { opacity: 1; transform: none; clip-path: none; transition: none; }
+  .sl-nav a { transition: none; }
+}
+
+
+/* Tablet */
+@media (max-width: 1000px) {
+  .sl-nav { gap: 24px; }
+  .sl-menukort { grid-template-columns: 1fr; }
+  .sl-menukort-video { max-width: 420px; }
+  .sl-retter ol { grid-template-columns: repeat(2, 1fr); gap: 48px 20px; }
+  .sl-retter li:nth-child(even) { margin-top: 80px; }
+}
+
+/* Mobil */
+@media (max-width: 760px) {
+  .sl { --ramme: calc(100% - 40px); --hh: 68px; font-size: 15.5px; }
+  .sl-header { padding: 0 20px; gap: 12px; }
+  .sl-header > .sl-knap-lille { display: none; }
+  .sl-burger { display: grid; place-items: center; width: 44px; height: 44px; margin-left: auto; background: none; border: 0; color: inherit; cursor: pointer; z-index: 3; }
+  .sl-burger i, .sl-burger i::before { display: block; width: 26px; height: 1px; background: currentColor; transition: transform 0.4s var(--let); }
+  .sl-burger i::before { content: ""; transform: translateY(7px); }
+  .sl-burger i { transform: translateY(-3.5px); }
+  .er-aaben .sl-burger i { transform: rotate(45deg); }
+  .er-aaben .sl-burger i::before { transform: rotate(-90deg); }
+  .sl-nav { position: fixed; inset: 0; z-index: 2; flex-direction: column; justify-content: center; gap: 4px; padding: 0 28px; background: var(--kalk); color: var(--blaek); opacity: 0; visibility: hidden; transition: opacity 0.4s, visibility 0.4s; }
+  .er-aaben .sl-nav { opacity: 1; visibility: visible; }
+  .sl-nav a { font-family: var(--sl-serif), serif; font-size: 3rem; font-weight: 300; letter-spacing: -0.01em; text-transform: none; background: none; padding: 6px 0; border-bottom: 1px solid var(--streg); transform: translateY(16px); opacity: 0; transition: transform 0.6s var(--let), opacity 0.6s; transition-delay: calc(var(--i) * 0.05s + 0.05s); }
+  .er-aaben .sl-nav a { transform: none; opacity: 1; }
+  .sl-nav a[aria-current] { font-style: italic; }
+  .sl-nav .sl-nav-book { display: block; color: var(--chili); border: 0; margin-top: 18px; font-style: italic; }
+  .sl-laast body { overflow: hidden; }
+
+  .sl-hero { min-height: 560px; }
+  .sl-hero h1 { font-size: clamp(3.4rem, 17vw, 5.2rem); }
+  .sl-hero-fod { flex-direction: column; align-items: stretch; gap: 24px; margin-top: 28px; padding-top: 22px; }
+  .sl-hero-fod .sl-knap { width: 100%; }
+
+  .sl-intro { text-align: left; }
+
+  .sl-opslag { grid-template-columns: 1fr; }
+  .sl-opslag-side { grid-column: auto; padding-top: 0; display: grid; grid-template-columns: 1fr; }
+  .sl-opslag-lille { width: 62%; justify-self: end; margin-top: -90px; position: relative; }
+  .sl-js .sl-opslag-side { animation: none; }
+
+  .sl-retter header { grid-template-columns: 1fr; margin-bottom: 48px; }
+  .sl-retter header .sl-overlinje { margin-bottom: 20px; }
+  .sl-retter ol { gap: 40px 14px; }
+  .sl-retter li:nth-child(even) { margin-top: 56px; }
+  .sl-retter h3 { font-size: 1.2rem; }
+
+  .sl-ostoo-foto { height: 70vh; }
+  .sl-ostoo-tekst { margin: -120px auto 0; padding: 36px 26px; }
+
+  .sl-bord { grid-template-columns: 1fr; gap: 56px; }
+  .sl-bord-tekst { grid-column: auto; }
+  .sl-bord-tekst .sl-knap { width: 100%; }
+
+  .sl-footer { padding-top: 80px; }
+  .sl-footer-gitter { grid-template-columns: 1fr 1fr; gap: 36px 24px; }
+  .sl-footer-gitter > div:first-child { grid-column: 1 / -1; }
+
+  .sl-bundknap { display: flex; position: fixed; left: 16px; right: 16px; bottom: 14px; z-index: 30; }
+  .sl-js .sl-bundknap { transition: opacity 0.4s, transform 0.4s; }
+  .sl-js .sl:not(.forbi-hero) .sl-bundknap { opacity: 0; transform: translateY(20px); pointer-events: none; }
+}
+
+/* Finpudsning 12. dec. (emil-design-eng): små, usynlige detaljer, der tilsammen får siden til at føles dyr */
+.sl { --ud: cubic-bezier(0.23, 1, 0.32, 1); -webkit-tap-highlight-color: transparent; }
+.sl ::selection { background: var(--chili); color: var(--kalk); }
+.sl h1, .sl h2, .sl h3 { text-wrap: balance; }
+.sl p { text-wrap: pretty; }
+/* Knapper giver efter, når man trykker */
+.sl-knap, .sl-burger { transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.16s var(--ud); }
+.sl-knap:active, .sl-burger:active { transform: scale(0.97); }
+.sl-header { transition: background 0.3s ease, color 0.3s ease, box-shadow 0.3s ease; }
+/* Hover kun på mus, så telefoner ikke "hænger fast" i en hover efter et tryk */
+@media (hover: hover) and (pointer: fine) {
+  .sl-knap:hover { background: transparent; color: var(--blaek) !important; }
+  .sl-knap-lys:hover, .sl-knap-lille:hover { background: var(--kalk); color: var(--blaek) !important; border-color: var(--kalk); }
+  .sl-header.er-rullet .sl-knap-lille:hover { background: var(--blaek); color: var(--kalk) !important; border-color: var(--blaek); }
+  .sl-nav a:hover { background-size: 100% 1px; }
+  .sl-pil:hover::after { transform: translateX(6px); }
+  .sl-retter li:hover .sl-medie { transform: scale(1.04); transition-duration: 1.2s; }
+}
+/* Menukortets retter kommer frem én ad gangen, med lidt ujævne mellemrum, som når nogen læser kortet */
+.sl-js .sl-kort li { opacity: 0; transform: translateY(8px); transition: opacity 0.6s var(--ud), transform 0.6s var(--ud); }
+.sl-js .sl-kort.er-synlig li { opacity: 1; transform: none; }
+.sl-js .sl-kort.er-synlig li:nth-child(1) { transition-delay: 0.25s; }
+.sl-js .sl-kort.er-synlig li:nth-child(2) { transition-delay: 0.31s; }
+.sl-js .sl-kort.er-synlig li:nth-child(3) { transition-delay: 0.38s; }
+.sl-js .sl-kort.er-synlig li:nth-child(4) { transition-delay: 0.43s; }
+.sl-js .sl-kort.er-synlig li:nth-child(5) { transition-delay: 0.5s; }
+.sl-js .sl-kort.er-synlig li:nth-child(6) { transition-delay: 0.55s; }
+.sl-js .sl-kort.er-synlig li:nth-child(7) { transition-delay: 0.61s; }
+/* Velkomsten: citat, navn og fakta i en kort kaskade i stedet for alt på én gang */
+.sl-js .sl-intro [data-vis]:nth-child(2) { transition-delay: 0.08s; }
+.sl-js .sl-intro [data-vis]:nth-child(3) { transition-delay: 0.2s; }
+/* Billedgardinet lidt kortere, så det ikke føles langsomt */
+.sl-js [data-vis="gardin"] .sl-ramme-billede { transition-duration: 1.2s; transition-timing-function: var(--ud); }
+/* Mobilmenuen lukker hurtigere, end den åbner */
+@media (max-width: 760px) {
+  .sl-nav { transition: opacity 0.22s ease, visibility 0.22s; }
+  .er-aaben .sl-nav { transition: opacity 0.4s var(--ud), visibility 0.4s; }
+  .sl-nav a { transition: transform 0.2s var(--ud), opacity 0.2s; transition-delay: 0s; }
+  .er-aaben .sl-nav a { transition: transform 0.6s var(--ud), opacity 0.6s; }
+  .er-aaben .sl-nav a:nth-child(1) { transition-delay: 0.06s; }
+  .er-aaben .sl-nav a:nth-child(2) { transition-delay: 0.11s; }
+  .er-aaben .sl-nav a:nth-child(3) { transition-delay: 0.15s; }
+  .er-aaben .sl-nav a:nth-child(4) { transition-delay: 0.2s; }
+  .er-aaben .sl-nav a:nth-child(5) { transition-delay: 0.24s; }
+}
+/* Mindre bevægelse betyder blødere, ikke ingenting: indhold toner stadig frem, men flytter sig ikke */
+@media (prefers-reduced-motion: reduce) {
+  .sl-js [data-vis] { opacity: 0; transform: none; transition: opacity 0.4s ease; }
+  .sl-js [data-vis].er-synlig, .sl-js [data-vis="gardin"] { opacity: 1; }
+  .sl-js .sl-kort li { opacity: 1; transform: none; transition: none; }
+  .sl-knap:active, .sl-burger:active { transform: none; }
+}
+
+/* Design-council 12. dec.: Rams (tre skriftstørrelser, chili kun hvor det betyder noget),
+   Norman (kun links må zoome) og Ingels (navnet som åbent-skilt: "Lyset er tændt") */
+.sl em { color: inherit; }
+.sl-overlinje, .sl-hero-over, .sl-kort-top, .sl-ret-gruppe, .sl-kort dt, .sl-footer-titel { font-size: 0.68rem !important; letter-spacing: 0.3em; }
+.sl h2, .sl-opslag-tekst h2, .sl-kort h2, .sl-bord-tekst h2 { font-size: clamp(2.4rem, 4.2vw, 4rem); }
+.sl-retter h3, .sl-kort li span, .sl-bord th { font-size: 1.5rem; }
+.sl-ret-link { display: block; text-decoration: none; }
+.sl-ret-link:focus-visible { outline-offset: 6px; }
+/* Lyset: en lille flamme, der blafrer svagt, når restauranten har åbent */
+.sl-lys { display: inline-flex; align-items: center; gap: 12px; }
+.sl-lys-flamme { width: 7px; height: 7px; border-radius: 50%; border: 1px solid currentColor; opacity: 0.8; }
+.sl-lys.er-taendt .sl-lys-flamme { border: 0; opacity: 1; background: #ffb36b; box-shadow: 0 0 0 3px rgba(255, 179, 107, 0.18), 0 0 14px 3px rgba(255, 140, 60, 0.55); }
+@keyframes sl-blafre { 0%, 100% { opacity: 1; transform: scale(1); } 23% { opacity: 0.82; transform: scale(0.92); } 41% { opacity: 0.95; transform: scale(1.04); } 67% { opacity: 0.78; transform: scale(0.95); } }
+.sl-js .sl-lys.er-taendt .sl-lys-flamme { animation: sl-blafre 3.2s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .sl-js .sl-lys.er-taendt .sl-lys-flamme { animation: none; } }
+@media (max-width: 760px) {
+  .sl-retter h3, .sl-kort li span { font-size: 1.2rem; }
+}
+
+/* Menusiden: trykte kort og skiftevis foto og tekst. */
+.sl [data-side="menu"] {
+  .sl-intro { width: var(--ramme); padding: clamp(36px, 5vw, 72px) 0; }
+  .sl-intro .sl-overlinje { margin-bottom: 16px; }
+  .sl-intro h1 { font-size: clamp(2.4rem, 4.2vw, 4rem); }
+  .sl-intro h1 + p { margin: 20px 0 0; }
+  .sl-knap { font-size: 0.68rem; letter-spacing: 0.3em; }
+  .sl-knap:focus-visible { outline-color: var(--blaek); }
+
+  .sl-opslag, .sl-retter { width: min(1120px, var(--ramme)); }
+  .sl-opslag {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(24px, 4vw, 56px);
+    padding-bottom: 0;
+  }
+  .sl-kort {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--streg);
+    box-shadow: none;
+  }
+  h3, .sl-kort li span, .sl-kort dd, .sl-menukort dt {
+    font-size: 1.5rem;
+    line-height: 1.15;
+  }
+  .sl-kort h3 { font-style: italic; }
+  .sl-kort ol {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    margin: 24px 0;
+  }
+  .sl-kort li { font-size: inherit; padding: 10px 0; }
+  .sl-kort li + li { background: none; }
+  .sl-kort dl { margin: 0; padding-top: 20px; }
+
+  .sl-retter { display: grid; gap: clamp(60px, 9vw, 128px); }
+  .sl-retter section {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    gap: clamp(32px, 7vw, 100px);
+    scroll-margin-top: calc(var(--hh) + 16px);
+  }
+  .sl-opslag-tekst { margin: 0; }
+  .sl-opslag-tekst p:last-child { max-width: 46ch; margin-top: 20px; }
+  .sl-ph span { font-size: 0.68rem; letter-spacing: 0.3em; }
+
+  .sl-menukort { padding-block: clamp(64px, 8vw, 112px); padding-inline: max(32px, calc((100% - 1120px) / 2)); }
+  .sl-menukort p { max-width: 46ch; margin: 16px 0 0; }
+  .sl-menukort dl { margin: 0; max-width: 26rem; }
+  .sl-menukort dl > div + div { margin-top: 32px; }
+  .sl-menukort dt { font-family: var(--sl-serif), serif; margin-bottom: 8px; }
+  .sl-menukort dd { display: flex; justify-content: space-between; gap: 24px; margin: 0; }
+  .sl-menukort dd span { font-variant-numeric: tabular-nums; }
+  aside p { margin: 0 0 24px; }
+
+  @media (min-width: 761px) {
+    .sl-retter section:nth-child(even) figure { order: 1; }
+  }
+  @media (max-width: 760px) {
+    .sl-opslag, .sl-retter section { grid-template-columns: minmax(0, 1fr); }
+    .sl-retter { width: 100%; }
+    .sl-opslag-tekst { width: var(--ramme); margin-inline: auto; }
+    .sl-menukort { padding-inline: 20px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-vis], [data-vis] .sl-ramme-billede, [data-vis] .sl-ramme-billede .sl-medie {
+      opacity: 1;
+      clip-path: none;
+      transform: none;
+      transition: none;
+    }
+    .sl-knap { transition: none; }
+  }
+}
+
+/* Kodegennemgang 12. dec.: demobesked for telefon/mail, og mobilmenuen glider ikke ved "mindre bevægelse" */
+.sl-toast { position: fixed; left: 50%; bottom: 24px; z-index: 40; transform: translateX(-50%); width: max-content; max-width: calc(100% - 32px); background: var(--kalk); color: var(--blaek); padding: 14px 22px; font-size: 0.85rem; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35); }
+@media (prefers-reduced-motion: reduce) {
+  .sl-nav a, .er-aaben .sl-nav a { transform: none; transition: opacity 0.2s ease; transition-delay: 0s; }
+}
+
+/* Østersskallen 12. dec. (Emil: GPT's østers er forsidens form): erstatter Årringen på menukortets video. */
+.sl-oesters { aspect-ratio: 0.831; clip-path: url(#sl-oesters); }
+/* Retternes former 12. dec.: hver ret har sin form (Former.tsx). Bredden er fast, så højden
+   følger formen, og rækken bliver ujævn som et magasinopslag. Retterne toner frem i stedet for gardinet, da gardinet også bruger clip-path. */
+.sl-retter ol { align-items: start; }
+.sl-retter .sl-ramme-billede.sl-form-citron { aspect-ratio: 1.39; clip-path: url(#sl-citron); }
+.sl-retter .sl-ramme-billede.sl-form-kaal { aspect-ratio: 0.93; clip-path: url(#sl-kaal); }
+.sl-retter .sl-ramme-billede.sl-form-hvidloeg { aspect-ratio: 0.88; clip-path: url(#sl-hvidloeg); }
+.sl-retter .sl-ramme-billede.sl-form-skaal { aspect-ratio: 1.33; clip-path: url(#sl-skaal); }
+/* Stedet 12. dec. (Emil): de to billeder i opslaget får afrundede hjørner. */
+.sl-opslag .sl-ramme-billede { border-radius: 28px; }
+.sl-opslag-lille .sl-ramme-billede { border-radius: 22px; }
+@media (max-width: 760px) { .sl-opslag .sl-ramme-billede { border-radius: 18px; } }
+/* Undersidernes former (13. dec.), klar til GPT's sider. Bredde/højde står i aspect-ratio. */
+.sl-form-glas { aspect-ratio: 0.75; clip-path: url(#sl-glas); }
+.sl-form-broed { aspect-ratio: 1.124; clip-path: url(#sl-broed); }
+.sl-form-serviet { aspect-ratio: 0.907; clip-path: url(#sl-serviet); }
+.sl-form-lampe { aspect-ratio: 1.266; clip-path: url(#sl-lampe); }
+/* Glassene (13. dec.) til vin- og dessertkort. */
+.sl-form-vandglas { aspect-ratio: 0.8; clip-path: url(#sl-vandglas); }
+.sl-form-karaffel { aspect-ratio: 0.75; clip-path: url(#sl-karaffel); }
+.sl-form-flaske { aspect-ratio: 0.5; clip-path: url(#sl-flaske); }
+.sl-form-cognac { aspect-ratio: 1; clip-path: url(#sl-cognac); }
+.sl-form-coupe { aspect-ratio: 1; clip-path: url(#sl-coupe); }
+.sl-form-blomme { aspect-ratio: 1; clip-path: url(#sl-blomme); }
+
+/* Undersiderne: let sats, god linjeafstand og én form ad gangen. */
+.sl :is([data-side="bord"], [data-side="os-to"], [data-side="gavekort"], [data-side="kontakt"]) {
+  padding-bottom: clamp(72px, 9vw, 144px);
+  h1 { font-size: clamp(2.4rem, 4.2vw, 4rem); line-height: 1.04; }
+  h2, blockquote p, .sl-pris {
+    font-family: var(--sl-serif), Georgia, serif;
+    font-size: 1.5rem;
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+  }
+  h2 { margin: 0 0 0.75em; }
+  p { max-width: 48ch; }
+  .sl-intro { width: var(--ramme); padding: clamp(44px, 6vw, 86px) 0; }
+  .sl-intro p { margin: 20px auto 0; }
+  .sl-spalter, .sl-gaveintro, .sl-gavekort {
+    width: min(1120px, var(--ramme));
+    margin-inline: auto;
+    display: grid;
+    gap: clamp(32px, 7vw, 100px);
+  }
+  .sl-spalter, .sl-gaveintro { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sl-spalter { align-items: start; }
+  .sl-figur { width: min(100%, 19rem); margin: 0 auto clamp(28px, 4vw, 52px); }
+  .sl-tider { width: 100%; border-collapse: collapse; margin-bottom: 24px; }
+  .sl-tider th, .sl-tider td { padding: 14px 0; border-top: 1px solid var(--streg); font-weight: 400; vertical-align: top; }
+  .sl-tider th { text-align: left; }
+  .sl-tider td { text-align: right; font-variant-numeric: tabular-nums; }
+  .sl-tider small { display: block; font-size: inherit; color: var(--daemp); }
+  .sl-tider .er-lukket { color: var(--daemp); }
+  .sl-formular { display: grid; align-content: start; gap: 18px; text-align: left; }
+  .sl-feltpar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  label { display: grid; gap: 6px; min-width: 0; }
+  input, select, textarea {
+    min-width: 0; width: 100%; padding: 10px 12px;
+    border: 1px solid var(--daemp); border-radius: 0; background: var(--kalk);
+    font: inherit; color: var(--blaek);
+  }
+  textarea { resize: vertical; }
+  .sl-knap { cursor: pointer; justify-self: start; font: inherit; font-weight: 500; text-transform: none; letter-spacing: 0.015em; }
+  :disabled { opacity: 0.6; cursor: default; }
+  :focus-visible { outline-color: var(--blaek); }
+  ::selection { background: var(--blaek); color: var(--kalk); }
+  [role="status"] { margin: 0; }
+  .sl-formular p:empty { margin-block: -9px; }
+  @media (max-width: 760px) {
+    .sl-spalter, .sl-gaveintro, .sl-gavekort, .sl-feltpar { grid-template-columns: minmax(0, 1fr); }
+    .sl-intro p { margin-inline: 0; }
+    .sl-knap { width: 100%; }
+  }
+}
+
+.sl [data-side="bord"] {
+  .sl-spalter { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); }
+  .sl-form-glas { width: min(100%, 9rem); }
+  @media (max-width: 760px) { .sl-spalter { grid-template-columns: minmax(0, 1fr); } }
+}
+.sl [data-side="os-to"] {
+  .sl-portraet { width: 100%; aspect-ratio: 16 / 7; overflow: hidden; }
+  .sl-spalter { margin-top: clamp(48px, 7vw, 100px); }
+  blockquote { margin: 30px 0 0; padding-top: 20px; border-top: 1px solid var(--streg); }
+  blockquote p { margin: 0 0 8px; max-width: 32ch; text-wrap: pretty; }
+  cite { font: inherit; color: var(--daemp); }
+  @media (max-width: 760px) { .sl-portraet { aspect-ratio: 4 / 3; } }
+}
+.sl [data-side="gavekort"] {
+  .sl-gaveintro { align-items: center; padding: clamp(40px, 6vw, 84px) 0; }
+  .sl-form-serviet { width: min(100%, 12rem); margin: 0 auto; }
+  .sl-gavekort { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2vw, 32px); align-items: start; }
+  .sl-kort {
+    display: flex; flex-direction: column; min-height: 18rem; padding: 40px clamp(22px, 2.4vw, 40px);
+    border: 1px solid var(--streg); box-shadow: none; outline-offset: -9px;
+  }
+  .sl-kort p { margin: 0 0 16px; }
+  .sl-pris { color: var(--chili); font-variant-numeric: lining-nums; }
+  details { margin-top: auto; padding-top: 12px; }
+  summary { list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  .sl-formular { margin-top: 24px; }
+  @media (max-width: 760px) { .sl-gavekort { grid-template-columns: minmax(0, 1fr); } }
+}
+.sl [data-side="kontakt"] {
+  address { font-style: normal; line-height: 1.9; }
+  address + p { color: var(--daemp); margin: 16px 0 36px; }
+  .sl-form-lampe { width: min(100%, 24rem); }
+}
+
+.sl [data-side="menu"] {
+  .sl-menuintro, .sl-eftermad {
+    display: flex; justify-content: center; align-items: center; gap: clamp(28px, 6vw, 80px);
+    width: min(1120px, var(--ramme)); margin-inline: auto; text-align: left;
+  }
+  .sl-form-blomme { width: min(100%, 8rem); }
+  .sl-drikke { display: block; }
+  .sl-drikkepar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(40px, 8vw, 112px); margin-top: 36px; }
+  .sl-drikkepar section { display: grid; grid-template-rows: 11rem auto 1fr auto; align-items: start; }
+  .sl-drikkepar .sl-figur { align-self: end; justify-self: start; }
+  .sl-form-flaske { width: min(100%, 5rem); }
+  .sl-form-vandglas { width: min(100%, 7rem); }
+  .sl-drikkepar h3 { margin-top: 24px; }
+  .sl-drikkepar dl { width: 100%; margin-top: 28px; }
+  .sl-drikkepar dl div {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+    border-top: 1px solid color-mix(in srgb, var(--kalk) 30%, transparent); padding: 10px 0;
+  }
+  .sl-drikkepar dl div + div { margin: 0; }
+  .sl-drikkepar dt, .sl-drikkepar dd { font: inherit; margin: 0; }
+  .sl-drikkepar dd { font-variant-numeric: tabular-nums; }
+  .sl-eftermad { padding: clamp(48px, 7vw, 96px) 0; border-bottom: 1px solid var(--streg); }
+  .sl-form-cognac { width: min(100%, 10rem); flex: none; }
+  .sl-eftermad p { max-width: 40ch; margin: 16px 0 0; }
+  @media (max-width: 760px) {
+    .sl-menuintro, .sl-eftermad { flex-direction: column; align-items: flex-start; }
+    .sl-drikkepar { grid-template-columns: minmax(0, 1fr); }
+    .sl-drikkepar section { grid-template-rows: auto auto auto auto; }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sl :is([data-side="menu"], [data-side="bord"], [data-side="os-to"], [data-side="gavekort"], [data-side="kontakt"]) {
+    [data-vis].sl-figur { opacity: 1; transform: none; transition: none; }
+    .sl-knap { transition: none; }
+    .sl-figur.sl-form-glas { clip-path: url(#sl-glas); }
+    .sl-figur.sl-form-broed { clip-path: url(#sl-broed); }
+    .sl-figur.sl-form-serviet { clip-path: url(#sl-serviet); }
+    .sl-figur.sl-form-lampe { clip-path: url(#sl-lampe); }
+    .sl-figur.sl-form-blomme { clip-path: url(#sl-blomme); }
+    .sl-figur.sl-form-flaske { clip-path: url(#sl-flaske); }
+    .sl-figur.sl-form-vandglas { clip-path: url(#sl-vandglas); }
+    .sl-figur.sl-form-cognac { clip-path: url(#sl-cognac); }
+  }
+}
+
+/* Claude 13. dec.: formerne på undersiderne var for små til at se motivet (Emil: "store nok til
+   at man kan se hvad der er på billedet"). Større mål, samme placering som GPT valgte. */
+.sl [data-side] .sl-figur { width: min(100%, 26rem); }
+.sl [data-side="bord"] .sl-form-glas { width: min(100%, 20rem); }
+.sl [data-side="gavekort"] .sl-form-serviet { width: min(100%, 22rem); }
+.sl [data-side="kontakt"] .sl-form-lampe { width: min(100%, 30rem); }
+.sl [data-side="os-to"] .sl-form-broed { width: min(100%, 28rem); }
+.sl [data-side="menu"] .sl-form-blomme { width: min(100%, 17rem); flex: none; }
+.sl [data-side="menu"] .sl-drikkepar section { grid-template-rows: auto auto 1fr auto; }
+.sl [data-side="menu"] .sl-form-flaske { width: min(100%, 10rem); }
+.sl [data-side="menu"] .sl-form-vandglas { width: min(100%, 17rem); }
+.sl [data-side="menu"] .sl-form-cognac { width: min(100%, 19rem); }
+@media (max-width: 760px) {
+  .sl [data-side] .sl-figur { width: min(100%, 20rem); }
+  .sl [data-side="menu"] .sl-form-flaske { width: 8rem; }
+}
+/* Flasken og vandglasset står på samme bundlinje, så overskrifterne flugter. */
+.sl [data-side="menu"] .sl-drikkepar section { grid-template-rows: 21rem auto 1fr auto; }
+.sl [data-side="menu"] .sl-form-flaske { width: 10.5rem; }
+.sl [data-side="menu"] .sl-form-vandglas { width: 16.8rem; }
+@media (max-width: 760px) {
+  .sl [data-side="menu"] .sl-drikkepar section { grid-template-rows: auto auto auto auto; }
+  .sl [data-side="menu"] .sl-form-flaske { width: 8rem; }
+  .sl [data-side="menu"] .sl-form-vandglas { width: 13rem; }
+}
+
+/* Retterne på forsiden bruger alle æggeblommeformen (Emil 13. dec. kl. 10.10) */
+.sl .sl-retter .sl-ramme-billede.sl-form-blomme { aspect-ratio: 1; width: 100%; clip-path: url(#sl-blomme-ned); }
+
+/* Crème brûléen under Det søde på menusiden (Emil 13. dec.): et mindre billede under chokoladeisen */
+.sl .sl-bruelee { width: 62%; margin: 24px 0 0 auto; aspect-ratio: 4 / 5; border-radius: 22px; overflow: hidden; }
+
+/* Os to: holdet som hero i fuld bredde (Emil 14. dec.), overskriften nederst på en mørk tone */
+.sl .sl-hold-hero { position: relative; width: 100%; aspect-ratio: 16 / 9; max-height: 92svh; overflow: hidden; color: var(--kalk); }
+.sl .sl-hold-hero > :first-child, .sl .sl-hold-hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.sl .sl-hold-hero::after { content: ""; position: absolute; inset: 55% 0 0; background: linear-gradient(to top, rgba(23, 35, 63, 0.7), transparent); }
+.sl .sl-hold-hero h1 { position: absolute; z-index: 1; left: max(32px, calc((100% - 1360px) / 2)); bottom: clamp(28px, 5vw, 72px); margin: 0; color: var(--kalk); }
+.sl .sl-hold-tekst h2 { margin-top: 0; }
+.sl .sl-hold-tekst p { max-width: 620px; margin-left: auto; margin-right: auto; }
+@media (max-width: 720px) { .sl .sl-hold-hero { aspect-ratio: 4 / 3; } .sl .sl-hold-tekst p { margin-left: 0; } }
+
+/* Sidefodens navn (Emil 14. dec.): lysere salt og zoomet ud, så flere saltkorn ses i bogstaverne */
+.sl-footer-ord.har-foto { filter: brightness(1.75) contrast(1.1); background-size: 55% auto; background-repeat: repeat; }
+
+/* Book bord-formularen løftet (Emil 14. dec., emil-design-eng): menukort-stil med små versal-etiketter,
+   felter som en streg og serif i felterne. Udgave B (.sl-formular-moerk) lægger den på blæk-plade. */
+.sl [data-side="bord"] .sl-formular {
+  position: relative; gap: 26px; padding: clamp(28px, 4vw, 52px);
+  border: 1px solid var(--streg); outline: 1px solid var(--streg); outline-offset: -10px;
+  background: var(--kalk);
+}
+.sl [data-side="bord"] .sl-formular label {
+  gap: 4px; font-size: 0.64rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--daemp);
+}
+.sl [data-side="bord"] .sl-formular :is(input, select, textarea) {
+  padding: 8px 0 10px; border: 0; border-bottom: 1px solid var(--streg); background: transparent;
+  font-family: var(--sl-serif), serif; font-size: 1.3rem; letter-spacing: 0; text-transform: none; color: var(--blaek);
+  transition: border-color 200ms ease, box-shadow 200ms ease;
+}
+.sl [data-side="bord"] .sl-formular select {
+  appearance: none; -webkit-appearance: none; padding-right: 28px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%2317233f' stroke-width='1.2'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 4px center;
+}
+.sl [data-side="bord"] .sl-formular textarea { min-height: 4.5rem; }
+.sl [data-side="bord"] .sl-formular :is(input, select, textarea):focus-visible {
+  outline: none; border-bottom-color: var(--blaek); box-shadow: 0 1px 0 var(--blaek);
+}
+.sl [data-side="bord"] .sl-formular [role="status"] { font-size: 0.86rem; color: var(--daemp); }
+.sl [data-side="bord"] .sl-formular .sl-knap {
+  justify-self: stretch; margin-top: 8px; text-transform: uppercase; letter-spacing: 0.26em; font-size: 0.72rem;
+}
+.sl [data-side="bord"] .sl-formular .sl-knap:disabled { opacity: 0.35; }
+
+.sl [data-side="bord"] .sl-formular.sl-formular-moerk {
+  background: var(--blaek); border-color: var(--blaek); outline-color: rgba(246, 242, 234, 0.22); color: var(--kalk); color-scheme: dark;
+}
+.sl [data-side="bord"] .sl-formular-moerk label, .sl [data-side="bord"] .sl-formular-moerk [role="status"] { color: rgba(246, 242, 234, 0.62); }
+.sl [data-side="bord"] .sl-formular-moerk :is(input, select, textarea) { color: var(--kalk); border-bottom-color: rgba(246, 242, 234, 0.25); }
+.sl [data-side="bord"] .sl-formular-moerk :is(input, select, textarea):focus-visible { border-bottom-color: var(--kalk); box-shadow: 0 1px 0 var(--kalk); }
+.sl [data-side="bord"] .sl-formular-moerk select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23f6f2ea' stroke-width='1.2'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E");
+}
+.sl [data-side="bord"] .sl-formular-moerk option { color: var(--blaek); }
+.sl [data-side="bord"] .sl-formular-moerk .sl-knap { background: var(--kalk); border-color: var(--kalk); color: var(--blaek) !important; }
