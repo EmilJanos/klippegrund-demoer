@@ -67,7 +67,7 @@ export default function Menu() {
             </div>
             <h3 id="vinmenu">Vinmenu</h3>
             <div>{menuside.vin.map((linje) => <p key={linje}>{linje}</p>)}</div>
-            <dl>{menuer.map((m) => <div key={m.navn}><dt>{m.navn}</dt><dd>{m.vin} kr.</dd></div>)}</dl>
+            <dl>{menuer.map((m) => <div key={m.navn}><dt>{m.navn}</dt><dd>{m.vin.toLocaleString("da-DK")} kr.</dd></div>)}</dl>
           </section>
           <section aria-labelledby="oelmenu">
             <div className="sl-figur sl-form-glas" data-vis>
@@ -75,15 +75,15 @@ export default function Menu() {
             </div>
             <h3 id="oelmenu">Ølmenu</h3>
             <p>{menuside.oel}</p>
-            <dl>{menuer.map((m) => <div key={m.navn}><dt>{m.navn}</dt><dd>{m.oel} kr.</dd></div>)}</dl>
+            <dl>{menuer.map((m) => <div key={m.navn}><dt>{m.navn}</dt><dd>{m.oel.toLocaleString("da-DK")} kr.</dd></div>)}</dl>
           </section>
           <section aria-labelledby="juicemenu">
             <div className="sl-figur sl-form-vandglas" data-vis>
               <Medie foto="menu-juice.jpg" alt="Et glas friskpresset æblejuice på køkkenbordet" />
             </div>
             <h3 id="juicemenu">Juicemenu</h3>
-            <p>Vi presser æbler og smager til med ribs. Du får et nyt glas, når retten skifter.</p>
-            <dl>{menuer.map((m) => <div key={m.navn}><dt>{m.navn}</dt><dd>{m.juice} kr.</dd></div>)}</dl>
+            <p>Vi presser æbler og smager til med ribs. Du får et glas til hver servering.</p>
+            <dl>{menuer.map((m) => <div key={m.navn}><dt>{m.navn}</dt><dd>{m.juice.toLocaleString("da-DK")} kr.</dd></div>)}</dl>
           </section>
         </div>
         <div className="sl-vand" aria-labelledby="vand">

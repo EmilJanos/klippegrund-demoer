@@ -26,22 +26,22 @@ export const aerlig = "Vi holder af velfyldte tallerkener, god sovs og mennesker
 
 export const retter = [
   {
-    id: "havet", gruppe: "Havet", form: "blomme", navn: "Kammusling, rejer & urter",
+    id: "havet", gruppe: "Havet", form: "blomme", navn: "Kammusling, rejer & kaviar",
     foto: "ret-havet.jpg",
     alt: "Kammusling med håndpillede rejer, radiser, agurk, grøn urtesauce og rugbrødschips",
-    tekst: "Kammusling med håndpillede rejer, radiser og agurk. Vi serverer den med grøn urtesauce og sprøde rugbrødschips.",
+    tekst: "Kammusling med håndpillede rejer, radiser og agurk. Vi serverer den med grøn urtesauce, en skefuld kaviar og sprøde rugbrødschips.",
   },
   {
-    id: "haven", gruppe: "Haven", form: "blomme", navn: "Grillet spidskål & brunet smør",
+    id: "haven", gruppe: "Haven", form: "blomme", navn: "Grillet spidskål & Alba-trøffel",
     foto: "ret-haven.jpg",
     alt: "Grillet spidskål med rosenkål, brunede kartofler, æble og brunet smør",
-    tekst: "Vi griller spidskålen, til kanterne tager farve. Rosenkål, brunede kartofler og æble fylder tallerkenen, og vi hælder brunet smør over ved servering.",
+    tekst: "Vi griller spidskålen, til kanterne tager farve. Rosenkål, brunede kartofler og æble fylder tallerkenen, og ved bordet hælder vi brunet smør over og river hvid Alba-trøffel på.",
   },
   {
     id: "marken", gruppe: "Marken", form: "blomme", navn: "Andebryst, rødkål & brunede kartofler",
     foto: "ret-marken.jpg",
     alt: "Andebryst med sprødt skind, rødkål, brunede kartofler, blank sky og kirsebær",
-    tekst: "En af husets to signaturretter: andebryst med sprødt skind, rødkål, brunede kartofler, blank sky og kirsebær. Alt det, vi holder af ved en dansk julemiddag, serveret med omhu og rigeligt på tallerkenen.",
+    tekst: "En af husets to signaturretter: andebryst med sprødt skind, rødkål med lagret balsamico fra Modena, brunede kartofler, blank sky og kirsebær. Alt det, vi holder af ved en dansk julemiddag, serveret med omhu og rigeligt på tallerkenen.",
   },
   {
     id: "det-soede", gruppe: "Det søde", form: "blomme", navn: "Hvid chokoladeis, ribs & marengs",
@@ -76,18 +76,18 @@ export const tider = [
 // December (Emil 14. dec.): risalamande er altid med, og man vælger chokoladeis eller banana split
 export const aftensMenu = [
   { ret: "Surdejsbrød", tilbehoer: "pisket smør" },
-  { ret: "Oksetatar", tilbehoer: "æggeblomme, kapers, peberrod og perleløg" },
-  { ret: "Kammusling", tilbehoer: "håndpillede rejer, radiser, agurk, grøn urtesauce og rugbrødschips" },
-  { ret: "Spidskål fra grillen", tilbehoer: "rosenkål, brunede kartofler, æble og brunet smør" },
-  { ret: "Husets andebryst", tilbehoer: "sprødt skind, rødkål, brunede kartofler, blank sky og kirsebær" },
+  { ret: "Oksetatar", tilbehoer: "æggeblomme, løjrom, ristede matsutake-svampe, kapers, peberrod og perleløg" },
+  { ret: "Kammusling", tilbehoer: "håndpillede rejer, radiser, agurk, grøn urtesauce, kaviar og rugbrødschips" },
+  { ret: "Spidskål fra grillen", tilbehoer: "rosenkål, brunede kartofler, æble, brunet smør og hvid Alba-trøffel" },
+  { ret: "Husets andebryst", tilbehoer: "sprødt skind, rødkål med Aceto Balsamico Tradizionale, brunede kartofler, blank sky og kirsebær" },
   { ret: "Risalamande", tilbehoer: "kun i december: varm kirsebærsauce og mandelgave til den heldige" },
   { ret: "Hvid chokoladeis eller husets banana split", tilbehoer: "vælg selv: chokoladeis med ribs og brændt marengs, eller banana split flamberet med cognac ved bordet" },
 ];
 
 export const menuer = [
-  { navn: "Saltlys Flamme", serveringer: 7, pris: 1700, vin: 650, oel: 550, juice: 425, retter: aftensMenu },
+  { navn: "Saltlys Flamme", serveringer: 7, pris: 1700, vin: 1100, oel: 650, juice: 550, retter: aftensMenu },
   {
-    navn: "Saltlys Glød", serveringer: 5, pris: 1200, vin: 450, oel: 400, juice: 295,
+    navn: "Saltlys Glød", serveringer: 5, pris: 1200, vin: 800, oel: 450, juice: 400,
     retter: [1, 2, 5, 6, 7].map((nummer) => aftensMenu[nummer - 1]),
   },
 ];
@@ -97,9 +97,9 @@ export const menuside = {
   intro: "Mad med varme på velfyldte tallerkener. Andebrystet og husets banana split er vores signaturretter. I december slutter begge menuer med risalamande, og så vælger du hvid chokoladeis eller husets banana split, som vi flamberer med cognac ved bordet. Den er kendt langt uden for Aarhus og har fået kokkeprisen Den Gyldne Ske (opdigtet til demoen).",
   vin: [
     "Jonas henter naturvin hos små vinbønder, han kender fra sine år i Frankrig.",
-    "Når Mai skifter en ret, smager de sammen, til de har fundet glasset til.",
+    "Når Mai skifter en ret, smager de sammen, til de har fundet glasset til. Du får et glas til hver servering.",
   ],
-  oel: "Specialøl brygget lokalt her i Aarhus, valgt til hver ret. I december med juleøl og en lille snaps til anden.",
+  oel: "Specialøl brygget lokalt her i Aarhus, valgt til hver ret. I december med juleøl og en lille snaps til anden. Et glas til hver servering.",
   vand: [
     { navn: "Hjemmelavet sodavand", tekst: "hyldeblomst, rabarber eller ingefær", pris: 65 },
     { navn: "Danskvand", tekst: "Perrier", pris: 45 },
@@ -109,7 +109,7 @@ export const menuside = {
 };
 
 // Båndet, der glider hen over siden mellem menuen og navnet
-export const raavarer = ["Kammusling", "Håndpillede rejer", "Spidskål", "Rosenkål", "Andebryst", "Rødkål", "Brunede kartofler", "Ribs", "Banan", "Nødder"];
+export const raavarer = ["Kammusling", "Håndpillede rejer", "Kaviar", "Spidskål", "Alba-trøffel", "Matsutake", "Rosenkål", "Andebryst", "Rødkål", "Balsamico", "Brunede kartofler", "Ribs", "Banan", "Nødder"];
 
 export const demokvittering = "Tak. Dette er en demo, så intet er sendt";
 

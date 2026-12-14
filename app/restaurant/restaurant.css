@@ -573,7 +573,7 @@
 .sl [data-side="gavekort"] .sl-form-serviet { width: min(100%, 22rem); }
 .sl [data-side="kontakt"] .sl-form-lampe { width: min(100%, 30rem); }
 .sl [data-side="os-to"] .sl-form-broed { width: min(100%, 28rem); }
-.sl [data-side="menu"] .sl-form-blomme { width: min(100%, 17rem); flex: none; }
+.sl [data-side="menu"] .sl-form-blomme { width: min(100%, 17rem); flex: none; clip-path: url(#sl-blomme-ned); }
 .sl [data-side="menu"] .sl-drikkepar section { grid-template-rows: auto auto 1fr auto; }
 .sl [data-side="menu"] .sl-form-flaske { width: min(100%, 10rem); }
 .sl [data-side="menu"] .sl-form-vandglas { width: min(100%, 17rem); }
