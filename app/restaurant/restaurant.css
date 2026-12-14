@@ -672,3 +672,6 @@
 /* Ølbilledet i tøndeform, lige så højt som flasken og vandglasset (Emil 15. dec.) */
 .sl-form-toende { aspect-ratio: 0.8; clip-path: url(#sl-toende); }
 .sl [data-side="menu"] .sl-drikkepar .sl-form-toende { width: min(100%, 16.5rem); flex: none; }
+/* Efter maden: kaffebilledet i bred strandstensform, så flødeboller og cognac ses (Emil 15. dec.) */
+.sl-form-kaffe { aspect-ratio: 1.46; clip-path: url(#sl-sten); flex: none; }
+.sl [data-side="menu"] .sl-form-kaffe { width: min(100%, 30rem); }

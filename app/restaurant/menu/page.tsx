@@ -93,7 +93,7 @@ export default function Menu() {
       </div>
 
       <section className="sl-eftermad" aria-labelledby="eftermad">
-        <div className="sl-figur sl-form-cognac" data-vis>
+        <div className="sl-figur sl-form-kaffe" data-vis>
           <Medie foto="kaffe-avec.jpg" alt="Kaffe og cognac med flødeboller og karameller" />
         </div>
         <div>
