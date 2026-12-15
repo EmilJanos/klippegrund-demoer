@@ -675,3 +675,61 @@
 /* Efter maden: kaffebilledet i bred strandstensform, så flødeboller og cognac ses (Emil 15. dec.) */
 .sl-form-kaffe { aspect-ratio: 1.46; clip-path: url(#sl-sten); flex: none; }
 .sl [data-side="menu"] .sl-form-kaffe { width: min(100%, 30rem); }
+
+/* Booking i trin (Emil 15. dec., inspireret af Substans): gæster, dato, tid, oplysninger */
+.sl [data-side="bord"] .sl-booking fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: 18px; }
+.sl [data-side="bord"] .sl-booking legend { font-family: var(--sl-serif), serif; font-size: 1.7rem; color: var(--kalk); margin-bottom: 14px; padding: 0; }
+.sl-trin { list-style: none; margin: 0 0 8px; padding: 0 0 14px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; border-bottom: 1px solid rgba(246, 242, 234, 0.18); }
+.sl-trin button { all: unset; display: grid; gap: 2px; font-size: 0.8rem; color: rgba(246, 242, 234, 0.45); cursor: pointer; }
+.sl-trin button:disabled { cursor: default; }
+.sl-trin [aria-current] button { color: var(--kalk); }
+.sl-trin span { font-size: 0.7rem; letter-spacing: 0.12em; color: rgba(246, 242, 234, 0.5); }
+.sl-gitter { display: grid; gap: 6px; }
+.sl-gitter-3 { grid-template-columns: repeat(3, minmax(0, 5rem)); }
+.sl-gitter-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.sl-gitter-7 { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.sl-booking .sl-gitter button, .sl-kalenderhoved button {
+  font: inherit; color: var(--kalk); background: transparent; cursor: pointer;
+  border: 1px solid rgba(246, 242, 234, 0.28); padding: 0.85rem 0; border-radius: 2px;
+  transition: background-color 160ms ease, transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.sl-gitter-3 button { aspect-ratio: 1; font-size: 1.15rem; }
+.sl-booking .sl-gitter button:active:not(:disabled) { transform: scale(0.97); }
+@media (hover: hover) and (pointer: fine) {
+  .sl-booking .sl-gitter button:hover:not(:disabled) { background: rgba(246, 242, 234, 0.1); }
+}
+.sl-booking .sl-gitter button[aria-pressed="true"] { background: var(--kalk); color: var(--blaek); }
+.sl-booking .sl-gitter button:disabled { border-color: transparent; color: rgba(246, 242, 234, 0.3); cursor: default; }
+.sl-booking .sl-gitter-4 button:disabled { text-decoration: line-through; border-color: rgba(246, 242, 234, 0.08); }
+.sl-booking .sl-gitter-7 button[data-status="booket"] { color: rgba(246, 242, 234, 0.4); text-decoration: line-through; }
+.sl-ugedag { text-align: center; font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(246, 242, 234, 0.5); padding-bottom: 6px; }
+.sl-kalenderhoved { display: flex; align-items: center; justify-content: space-between; color: var(--kalk); }
+.sl-kalenderhoved strong { font-weight: 400; text-transform: capitalize; letter-spacing: 0.04em; }
+.sl-kalenderhoved button { padding: 0.3rem 0.9rem; font-size: 1.2rem; }
+.sl-kalenderhoved button:disabled { opacity: 0.25; cursor: default; }
+.sl-forklaring { display: flex; align-items: center; gap: 8px; font-size: 0.8rem; color: rgba(246, 242, 234, 0.6); }
+.sl-forklaring span { width: 10px; height: 10px; border: 1px solid rgba(246, 242, 234, 0.6); }
+.sl-forklaring span[data-status="booket"] { margin-left: 12px; background: linear-gradient(to top right, transparent 45%, rgba(246, 242, 234, 0.6) 50%, transparent 55%); }
+.sl-opsummering { color: var(--kalk); font-family: var(--sl-serif), serif; font-size: 1.25rem; margin: 0; }
+@media (max-width: 640px) {
+  .sl-trin { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sl-gitter-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* Booking: trygge trykflader (min. 44 px) og et kort fade mellem trinene */
+.sl-booking .sl-gitter button { min-height: 44px; }
+.sl-trin button { min-height: 44px; align-content: center; }
+.sl-trinindhold { display: grid; gap: 18px; outline: none; animation: sl-trin-ind 220ms cubic-bezier(0.23, 1, 0.32, 1); }
+@keyframes sl-trin-ind { from { opacity: 0; transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) { .sl-trinindhold { animation: none; } }
+.sl-booking button:focus-visible { outline: 2px solid var(--kalk); outline-offset: 2px; }
+
+/* Velkomst før booking (Emil 15. dec.): billede i fuld skærm, navnet og én knap */
+.sl-velkomst { position: relative; width: 100%; min-height: calc(100svh - 72px); display: grid; place-items: center; overflow: hidden; isolation: isolate; }
+.sl .sl-velkomst > .sl-medie { max-width: none; aspect-ratio: auto; border-radius: 0; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+.sl-velkomst::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(rgba(15, 23, 41, 0.35), rgba(15, 23, 41, 0.55)); }
+.sl-velkomst-indhold { display: grid; justify-items: center; gap: 18px; text-align: center; color: var(--kalk); padding: 24px; }
+.sl-velkomst-navn { margin: 0; font-family: var(--sl-serif), serif; font-weight: 300; font-size: clamp(4rem, 11vw, 9rem); line-height: 0.9; letter-spacing: -0.02em; }
+.sl-velkomst-indhold p:not(.sl-velkomst-navn) { margin: 0; font-size: 1.05rem; opacity: 0.9; }
+.sl-velkomst .sl-knap { margin-top: 18px; min-width: min(22rem, 80vw); min-height: 52px; background: var(--kalk); border-color: var(--kalk); color: var(--blaek) !important; }
+.sl-velkomst .sl-knap:active { transform: scale(0.97); }
+.sl-trinindhold[hidden] { display: none; }

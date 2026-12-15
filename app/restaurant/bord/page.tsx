@@ -1,4 +1,5 @@
 import Aabningstider from "@/components/restaurant/Aabningstider";
+import BookingVelkomst from "@/components/restaurant/BookingVelkomst";
 import BordFormular from "@/components/restaurant/BordFormular";
 import DemoLink from "@/components/restaurant/DemoLink";
 import Medie from "@/components/restaurant/Medie";
@@ -9,6 +10,8 @@ export const metadata = { title: "Book bord" };
 export default function Bord() {
   return (
     <main id="indhold" data-side="bord">
+      <BookingVelkomst navn={firma.navn} tekst="Vi dækker op onsdag til lørdag. Velkommen til bords."
+        billede={<Medie foto="bord-velkomst.jpg" alt="Spisestuen hos Saltlys med dækkede borde og tændte lys" prioritet />}>
       <header className="sl-intro">
         <h1>Book <em>bord</em></h1>
         <p>Vi dækker op onsdag til lørdag. Hvor mange bliver I?</p>
@@ -21,10 +24,11 @@ export default function Bord() {
           </div>
           <h2>Åbningstider</h2>
           <Aabningstider />
-          <p>Over 8 personer: <DemoLink href={`mailto:${firma.mail}`} demoAnker="#bord-demo">skriv til os</DemoLink>.</p>
+          <p>Over 6 personer: <DemoLink href={`mailto:${firma.mail}`} demoAnker="#bord-demo">skriv til os</DemoLink>.</p>
           <p id="bord-demo">Saltlys er en demo. Du kan prøve en bordbestilling her på siden.</p>
         </aside>
       </div>
+      </BookingVelkomst>
     </main>
   );
 }
