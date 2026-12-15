@@ -22,19 +22,27 @@ function minutter(tid: string) {
   return timer * 60 + min;
 }
 
-function bordtider(dato: string, nuTid: string) {
-  if (!dato) return { valg: [], besked: "Vælg først en dato." };
-  if (dato < nuTid.slice(0, 10)) return { valg: [], besked: "Vælg i dag eller en dato frem i tiden." };
-  // Demo (Emil 14. dec.): stedet er fuldt booket otte uger frem
-  const foersteLedige = new Date(nuTid.slice(0, 10) + "T12:00:00Z");
-  foersteLedige.setUTCDate(foersteLedige.getUTCDate() + 56);
-  while (!tider.some((t) => t.sidst && t.dage.includes(foersteLedige.getUTCDay()))) {
-    foersteLedige.setUTCDate(foersteLedige.getUTCDate() + 1);
+// Demo (Emil 14. dec.): stedet er fuldt booket otte uger frem.
+// Emil 15. dec.: kun åbne aftener kan vælges, og den første ledige er valgt på forhånd.
+function ledigeDatoer(nuTid: string) {
+  if (!nuTid) return [];
+  const dag = new Date(nuTid.slice(0, 10) + "T12:00:00Z");
+  dag.setUTCDate(dag.getUTCDate() + 56);
+  const datoer: { vaerdi: string; tekst: string }[] = [];
+  while (datoer.length < 32) {
+    if (tider.some((t) => t.sidst && t.dage.includes(dag.getUTCDay()))) {
+      datoer.push({
+        vaerdi: dag.toISOString().slice(0, 10),
+        tekst: dag.toLocaleDateString("da-DK", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" }),
+      });
+    }
+    dag.setUTCDate(dag.getUTCDate() + 1);
   }
-  if (dato < foersteLedige.toISOString().slice(0, 10)) {
-    const fra = foersteLedige.toLocaleDateString("da-DK", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" });
-    return { valg: [], besked: `Vi er fuldt booket den aften. Der er ledige borde igen fra ${fra}.` };
-  }
+  return datoer;
+}
+
+function bordtider(dato: string, datoer: { vaerdi: string }[]) {
+  if (!datoer.some((d) => d.vaerdi === dato)) return { valg: [], besked: "Vælg en dato." };
   const ugedag = new Date(dato + "T12:00:00Z").getUTCDay();
   const aabent = tider.find((t) => t.dage.includes(ugedag));
   if (!aabent?.sidst) return { valg: [], besked: "Den dag holder vi lukket. Vi dækker op onsdag til lørdag." };
@@ -43,31 +51,34 @@ function bordtider(dato: string, nuTid: string) {
   const slut = minutter(aabent.sidst.replace("Sidste bord ", ""));
   const valg: string[] = [];
   for (let min = start; min <= slut; min += 30) {
-    const tid = [Math.floor(min / 60), min % 60].map((n) => String(n).padStart(2, "0")).join(":");
-    if (dato + "T" + tid > nuTid) valg.push(tid);
+    valg.push([Math.floor(min / 60), min % 60].map((n) => String(n).padStart(2, "0")).join(":"));
   }
-  return { valg, besked: valg.length ? "" : "Sidste bord for i dag er passeret. Vælg gerne en anden aften." };
+  return { valg, besked: "" };
 }
 
 export default function BordFormular() {
   const nuTid = useSyncExternalStore(lytTilUret, nu, () => "");
-  const [dato, setDato] = useState("");
+  const datoer = ledigeDatoer(nuTid);
+  const [valgtDato, setDato] = useState("");
+  const dato = valgtDato || datoer[0]?.vaerdi || "";
   const [tid, setTid] = useState("");
   const [svar, setSvar] = useState("");
-  const { valg, besked } = bordtider(dato, nuTid);
+  const { valg, besked } = bordtider(dato, datoer);
   const ledigTid = valg.includes(tid) ? tid : "";
 
   function indsend(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const aktuelle = bordtider(dato, nu());
+    const aktuelle = bordtider(dato, ledigeDatoer(nu()));
     setSvar(aktuelle.valg.includes(tid) ? demokvittering : aktuelle.besked || "Vælg et nyt klokkeslæt.");
   }
 
   return (
     <form className="sl-formular sl-formular-moerk" method="dialog" onSubmit={indsend} onChange={() => setSvar("")}>
       <div className="sl-feltpar">
-        <label>Dato<input type="date" min={nuTid.slice(0, 10) || undefined} required value={dato}
-          onChange={(e) => { setDato(e.target.value); setTid(""); }} /></label>
+        <label>Dato<select required value={dato}
+          onChange={(e) => { setDato(e.target.value); setTid(""); }}>
+          {datoer.map((d) => <option key={d.vaerdi} value={d.vaerdi}>{d.tekst}</option>)}
+        </select></label>
         <label>Klokkeslæt<select required disabled={!valg.length} value={ledigTid}
           onChange={(e) => setTid(e.target.value)} aria-describedby="bord-tid">
           <option value="">Vælg tid</option>
