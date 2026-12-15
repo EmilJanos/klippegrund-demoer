@@ -733,3 +733,5 @@
 .sl-velkomst .sl-knap { margin-top: 18px; min-width: min(22rem, 80vw); min-height: 52px; background: var(--kalk); border-color: var(--kalk); color: var(--blaek) !important; }
 .sl-velkomst .sl-knap:active { transform: scale(0.97); }
 .sl-trinindhold[hidden] { display: none; }
+/* Velkomst på mobil (Emil 15. dec.): billedet centreres over det midterste bord */
+@media (max-width: 760px) { .sl .sl-velkomst > .sl-medie { object-position: 57% 50%; } }
