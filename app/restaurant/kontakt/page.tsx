@@ -14,10 +14,10 @@ export default function Kontakt() {
           <h2>Adresse og kontakt</h2>
           <address>
             {firma.adresse}<br />
-            <DemoLink href={`tel:${firma.telefon.replace(/\s/g, "")}`} demoAnker="#kontakt-demo">{firma.telefon}</DemoLink><br />
-            <DemoLink href={`mailto:${firma.mail}`} demoAnker="#kontakt-demo">{firma.mail}</DemoLink>
+            <DemoLink href={`tel:${firma.telefon.replace(/\s/g, "")}`}>{firma.telefon}</DemoLink><br />
+            <DemoLink href={`mailto:${firma.mail}`}>{firma.mail}</DemoLink>
           </address>
-          <p id="kontakt-demo">Saltlys er fiktiv. Telefon og mail er med som en del af demoen.</p>
+          <p>Saltlys er fiktiv. Ringer eller skriver du, får du fat i Emil fra Klippegrund Digital, som har lavet siden.</p>
           <h2>Åbningstider</h2>
           <Aabningstider />
         </section>

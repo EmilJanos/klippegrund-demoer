@@ -30,6 +30,7 @@ export const metadata: Metadata = {
   title: { default: `${firma.navn} | Restaurant i ${firma.by} (demo)`, template: `%s | ${firma.navn} (demo)` },
   description: `Demo: ${firma.navn} er en fiktiv restaurant. Siden er lavet af Klippegrund Digital.`,
   robots: { index: false, follow: false },
+  icons: { icon: "/restaurant/ikon.svg" },
   openGraph: { title: `${firma.navn} (demo)`, description: "Mad med varme. Lavet med kærlighed. Gavmilde portioner. 24 pladser i Latinerkvarteret, Aarhus. Fiktiv restaurant (demo).", locale: "da_DK", type: "website" },
 };
 

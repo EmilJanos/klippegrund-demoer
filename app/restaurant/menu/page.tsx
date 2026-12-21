@@ -30,7 +30,7 @@ export default function Menu() {
               ))}
             </ol>
             <dl>
-              <div><dt>Pr. gæst</dt><dd>{menu.pris} kr.</dd></div>
+              <div><dt>Pr. gæst</dt><dd>{menu.pris.toLocaleString("da-DK")} kr.</dd></div>
             </dl>
           </article>
         ))}
@@ -41,13 +41,8 @@ export default function Menu() {
           <section id={ret.id} key={ret.id} aria-labelledby={`titel-${ret.id}`}>
             <figure data-vis="gardin">
               <div className="sl-ramme-billede">
-                <Medie foto={ret.foto} alt={ret.alt} />
+                <Medie foto={ret.menuFoto ?? ret.foto} alt={ret.menuAlt ?? ret.alt} />
               </div>
-              {ret.id === "det-soede" && (
-                <div className="sl-ramme-billede sl-bruelee">
-                  <Medie foto="menu-bruelee.jpg" alt="Crème brûlée med hindbær får sukkeret brændt ved bordet" />
-                </div>
-              )}
             </figure>
             <div className="sl-opslag-tekst">
               <p className="sl-overlinje">{ret.gruppe}</p>

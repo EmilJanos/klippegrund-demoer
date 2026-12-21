@@ -24,7 +24,7 @@ export default function Bord() {
           </div>
           <h2>Åbningstider</h2>
           <Aabningstider />
-          <p>Over 6 personer: <DemoLink href={`mailto:${firma.mail}`} demoAnker="#bord-demo">skriv til os</DemoLink>.</p>
+          <p>Er I flere end 6? <DemoLink href={`mailto:${firma.mail}`}>Skriv til os</DemoLink>, så ser vi, om vi kan finde plads til jer.</p>
           <p id="bord-demo">Saltlys er en demo. Du kan prøve en bordbestilling her på siden.</p>
         </aside>
       </div>

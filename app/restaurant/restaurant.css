@@ -596,7 +596,6 @@
 .sl .sl-retter .sl-ramme-billede.sl-form-blomme { aspect-ratio: 1; width: 100%; clip-path: url(#sl-blomme-ned); }
 
 /* Crème brûléen under Det søde på menusiden (Emil 13. dec.): et mindre billede under chokoladeisen */
-.sl .sl-bruelee { width: 62%; margin: 24px 0 0 auto; aspect-ratio: 4 / 5; border-radius: 22px; overflow: hidden; }
 
 /* Os to: holdet som hero i fuld bredde (Emil 14. dec.), overskriften nederst på en mørk tone */
 .sl .sl-hold-hero { position: relative; width: 100%; aspect-ratio: 16 / 9; max-height: 92svh; overflow: hidden; color: var(--kalk); }
@@ -744,3 +743,21 @@
 }
 /* Ingen fast Book bord-knap på selve Book bord-siden (Emil 15. dec.: ikke to knapper) */
 .sl:has(main[data-side="bord"]) .sl-bundknap { display: none; }
+
+/* Design council 21. dec. */
+/* Fjern browserens margen på 8 px, som gav en hvid kant rundt om hele Saltlys */
+body:has(> .sl), body:has(.sl) { margin: 0; }
+/* Hero A (Emil): mørkere toning bag overskriften på mobil, så den kan læses oven på flammen */
+@media (max-width: 760px) {
+  .sl-hero-medie::after { background: linear-gradient(180deg, rgba(15, 23, 41, 0.5) 0%, rgba(15, 23, 41, 0) 20%, rgba(15, 23, 41, 0.45) 42%, rgba(15, 23, 41, 0.88) 70%, rgba(15, 23, 41, 0.92) 100%); }
+}
+/* Glød-kortet: retterne står samlet øverst i stedet for at blive trukket ud til samme højde som Flamme */
+.sl [data-side="menu"] .sl-kort ol { justify-content: flex-start; }
+/* Ingen fast Book bord-knap på Gavekort, så den ikke dækker formularen på mobil */
+.sl:has(main[data-side="gavekort"]) .sl-bundknap { display: none; }
+/* Demobesked for telefon og mail med knap til Emil */
+.sl-toast-demo { display: flex; flex-direction: column; gap: 14px; width: min(440px, calc(100% - 32px)); line-height: 1.5; }
+.sl-toast-knapper { display: flex; align-items: center; gap: 18px; }
+.sl-toast-knapper .sl-knap { min-height: 44px; padding: 0 20px; }
+.sl-toast-luk { background: none; border: 0; padding: 8px 4px; font: inherit; color: var(--daemp); text-decoration: underline; cursor: pointer; }
+@media (max-width: 760px) { .sl-toast-demo { bottom: 84px; } }
