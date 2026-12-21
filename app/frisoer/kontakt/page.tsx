@@ -3,6 +3,7 @@ import Sidehoved from "@/components/frisoer/Sidehoved";
 import KontaktFormular from "@/components/frisoer/KontaktFormular";
 import Kort from "@/components/frisoer/Kort";
 import { aabningstider, firma } from "@/lib/frisoer";
+import DemoRing from "@/components/frisoer/DemoRing";
 
 export const metadata: Metadata = { title: "Kontakt" };
 
@@ -21,9 +22,9 @@ export default function Kontakt() {
               <p>
                 {firma.adresse}
                 <br />
-                {firma.telefon}
+                <DemoRing telefon={firma.telefon} className="fr-demolink" />
                 <br />
-                {firma.mail}
+                <DemoRing mail={firma.mail} className="fr-demolink" />
               </p>
             </div>
             <div className="fr-glas" data-vis>

@@ -6,8 +6,8 @@ export const firma = {
   kortNavn: "Prisme",
   by: "Aarhus",
   adresse: "Klostergade 14, 8000 Aarhus C",
-  telefon: "86 00 00 00",
-  mail: "hej@prisme-demo.dk",
+  telefon: "52 55 03 30", // Klippegrunds nummer (Emil 21. dec.): et tryk viser først en demobesked, så kan man ringe til Emil
+  mail: "support@klippegrund.dk", // Klippegrunds mail (Emil 21. dec.), viser en demobesked først
 };
 
 export const menu = [
@@ -31,12 +31,13 @@ export const tal = [
   { ikon: "blad", tal: 100, efter: " %", tekst: "veganske produkter" },
 ] as const;
 
+// fil = foto på forsidens kort, sideFil = eget foto på Behandlinger (et foto bruges kun ét sted, design council 21. dec.)
 export const behandlinger = [
-  { fil: "behandling-klip.jpg", ikon: "saks", navn: "Klip & styling", tekst: "Et klip, der passer til dit hår og din hverdag.", fra: "Dameklip fra 595 kr." },
-  { fil: "behandling-farve.jpg", ikon: "pensel", navn: "Farve & balayage", tekst: "Fra diskrete reflekser til en helt ny farve.", fra: "Bundfarve fra 895 kr." },
-  { fil: "behandling-pleje.jpg", ikon: "draabe", navn: "Kur & pleje", tekst: "Fugt og styrke til hår, der trænger.", fra: "fra 295 kr." },
-  { fil: "behandling-opsaetning.jpg", ikon: "stjerne", navn: "Opsætning", tekst: "Til bryllup, galla og de store dage.", fra: "fra 695 kr." },
-  { fil: "behandling-herre.jpg", ikon: "skaeg", navn: "Herre & skæg", tekst: "Skarpe linjer og velplejet skæg.", fra: "Skægtrim fra 225 kr." },
+  { fil: "behandling-klip.jpg", sideFil: "behandling-side-klip.jpg", ikon: "saks", navn: "Klip & styling", tekst: "Et klip, der passer til dit hår og din hverdag.", fra: "Dameklip fra 595 kr." },
+  { fil: "behandling-farve.jpg", sideFil: "behandling-side-farve.jpg", ikon: "pensel", navn: "Farve & balayage", tekst: "Fra diskrete reflekser til en helt ny farve.", fra: "Bundfarve fra 895 kr." },
+  { fil: "behandling-pleje.jpg", sideFil: "behandling-side-pleje.jpg", ikon: "draabe", navn: "Kur & pleje", tekst: "Fugt og styrke til hår, der trænger.", fra: "fra 295 kr." },
+  { fil: "behandling-opsaetning.jpg", sideFil: "behandling-side-opsaetning.jpg", ikon: "stjerne", navn: "Opsætning", tekst: "Til bryllup, galla og de store dage.", fra: "fra 695 kr." },
+  { fil: "behandling-herre.jpg", sideFil: "behandling-side-herre.jpg", ikon: "skaeg", navn: "Herre & skæg", tekst: "Skarpe linjer og velplejet skæg.", fra: "Skægtrim fra 225 kr." },
 ] as const;
 
 export const farver = {

@@ -44,7 +44,7 @@ export default function Behandlinger() {
             {/* Elevbehandlingerne har ikke deres eget foto og fylder hele bredden */}
             {behandlinger[n] && (
               <div className={`fr-billede fr-form-blad fr-pris-foto-${g.id}`}>
-                <Foto fil={behandlinger[n].fil} alt="" sizes="(max-width: 760px) 92vw, 30vw" />
+                <Foto fil={behandlinger[n].sideFil} alt="" sizes="(max-width: 760px) 92vw, 30vw" />
               </div>
             )}
             <div className="fr-glas fr-prisgruppe-kort" data-lys>

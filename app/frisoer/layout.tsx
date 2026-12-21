@@ -1,11 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import Link from "next/link";
 import localFont from "next/font/local";
 import "./frisoer.css";
 import Header from "@/components/frisoer/Header";
 import Footer from "@/components/frisoer/Footer";
 import Effekter from "@/components/frisoer/Effekter";
 import { firma } from "@/lib/frisoer";
+import BundKnap from "@/components/frisoer/BundKnap";
 
 // Skrifterne hentes med next/font, så de forudindlæses og får en tilpasset reserveskrift.
 // Det fjerner det hop i layoutet, der ellers kommer, når skriften skifter (filerne kommer fra @fontsource-variable).
@@ -53,9 +53,7 @@ export default function FrisoerLayout({ children }: { children: React.ReactNode 
       {children}
       <Footer />
       {/* Fast bookingknap i bunden på mobil */}
-      <Link href="/frisoer/book" className="fr-knap fr-bundknap">
-        Book tid
-      </Link>
+      <BundKnap />
       <Effekter />
       {/* Billedformen Bølge: underkanten løber som en blød bølge (fra design-skabelonerne) */}
       <svg width="0" height="0" aria-hidden="true" style={{ position: "absolute" }}>
