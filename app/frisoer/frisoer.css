@@ -3035,3 +3035,8 @@ html:has(.fr) {
     transition: none;
   }
 }
+
+/* Farvefotoet på Behandlinger: kundens ansigt står til højre i billedet */
+.fr-pris-foto-farve > img {
+  object-position: 80% 40%;
+}
