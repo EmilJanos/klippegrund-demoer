@@ -604,7 +604,8 @@ body:has(.tm) {
   position: relative;
   margin-bottom: 0.19em;
   font-family: var(--display);
-  font-size: clamp(5.5rem, 26.5vw, 26rem);
+  /* Lidt lavere end før, så knappen kommer med på første skærm (Emil 21. dec.) */
+  font-size: clamp(5rem, 19vw, 19rem);
   font-weight: 600;
   line-height: 0.8;
   letter-spacing: -0.06em;
@@ -2316,4 +2317,133 @@ main:not(:has(.tm-afslutning)) + .tm-footer .tm-footer-gitter {
   .tm-emnemenu-liste {
     animation: none;
   }
+}
+
+/* Kontakt på mobil og tablet: formularen kommer lige under teksten, og kontaktoplysningerne
+   står under formularen. Det er formularen, folk kommer for (Emil 21. dec., design council). */
+@media (max-width: 1000px) {
+  .tm-kontakt-gitter {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .tm-kontakt-info {
+    display: contents;
+  }
+
+  .tm-kontakt-info > * {
+    order: 1;
+  }
+
+  .tm-kontakt-brod {
+    margin-bottom: 0;
+  }
+
+  .tm-kontakt-form {
+    order: 2;
+    width: 100%;
+    margin-top: 28px;
+  }
+
+  .tm-kontakt-info > .tm-kontaktliste {
+    order: 3;
+    width: 100%;
+    max-width: none;
+    margin-top: 40px;
+  }
+}
+
+/* Ring-knappen glider ned og væk, indtil man har rullet forbi toppen, og på Kontakt (RingKnap.tsx) */
+.tm-ringknap {
+  transition: transform 0.35s ease, opacity 0.35s ease;
+}
+
+.tm-ringknap.tm-ringknap-skjult {
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 140%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tm-ringknap {
+    transition: none;
+  }
+}
+
+/* Ydelser på mobil: en blød overgang under den faste hustegning, så teksten, der ruller op
+   under den, toner ud i stedet for at blive skåret over midt i bogstaverne (Emil 21. dec.) */
+@media (max-width: 1000px) {
+  .tm-proces-tegning::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    height: 36px;
+    background: linear-gradient(var(--papir-2), rgba(232, 220, 200, 0));
+    pointer-events: none;
+  }
+}
+
+/* Demobeskeden ved telefonnummeret har nu en knap, der ringer til Klippegrund, og en Luk-knap (Emil 21. dec.).
+   Den lægges direkte i body, så den altid står nederst på skærmen. */
+.tm-toast {
+  box-sizing: border-box;
+}
+
+.tm-toast p {
+  margin: 0;
+}
+
+.tm-toast-knapper {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.tm-toast-ring {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: var(--papir);
+  color: var(--blaek);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.tm-toast-ring svg {
+  color: var(--eg);
+}
+
+.tm-toast-luk {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+/* Telefon og mail i sidefoden kan trykkes på og viser demobeskeden (Emil 21. dec.) */
+.tm-footer .tm-footer-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tm-footer .tm-footer-link span {
+  color: inherit;
+}
+
+.tm-footer .tm-footer-link svg {
+  color: var(--eg-lys);
 }

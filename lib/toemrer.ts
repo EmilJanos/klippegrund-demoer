@@ -8,8 +8,8 @@ export const firma = {
   undertitel: "Tømrer & Snedker",
   by: "Silkeborg",
   omraade: "Silkeborg og omegn",
-  telefon: "12 34 56 78", // fiktivt nummer, ring-knappen viser en demobesked
-  mail: "kontakt@egebyg-demo.dk",
+  telefon: "52 55 03 30", // Klippegrunds nummer (Emil 21. dec.): et tryk viser først en demobesked, så kan man ringe til Emil
+  mail: "support@klippegrund.dk", // Klippegrunds mail (Emil 21. dec.), viser en demobesked først
   adresse: "Værkstedsvej 1, 8600 Silkeborg",
   cvr: "00000000",
   aabent: [

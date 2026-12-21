@@ -41,7 +41,9 @@ export default async function Kontakt({ searchParams }: { searchParams: Promise<
               </div>
               <div>
                 <dt>E-mail</dt>
-                <dd>{firma.mail}</dd>
+                <dd>
+                  <DemoRing mail={firma.mail} className="tm-header-tlf" />
+                </dd>
               </div>
               <div>
                 <dt>Adresse</dt>

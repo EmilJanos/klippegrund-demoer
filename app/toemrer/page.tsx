@@ -6,7 +6,7 @@ import HeroVideo from "@/components/toemrer/HeroVideo";
 import Afslutning from "@/components/toemrer/Afslutning";
 import { Kursiv, Ordlys } from "@/components/toemrer/Tekst";
 import { foerEfterPar } from "@/components/toemrer/foerEfterPar";
-import { anmeldelser, hero, omFirmaet, projekter, styrker, ydelser } from "@/lib/toemrer";
+import { anmeldelser, firma, hero, omFirmaet, projekter, styrker, ydelser } from "@/lib/toemrer";
 
 const i = (n: number) => ({ ["--i" as string]: n });
 const d = (n: number) => ({ ["--d" as string]: n });
@@ -18,6 +18,12 @@ export default function ToemrerForside() {
   const heroSrc = heroPc ?? pladsholder("hero.jpg", "eg-varm");
 
   return (
+    <>
+      {/* Firmanavnet stort øverst, kun på forsiden (Emil 21. dec., design council) */}
+      <div className="tm-ordmaerke" aria-hidden="true">
+        <span className="tm-ordmaerke-baand">{firma.kortNavn}</span>
+        <span className="tm-ordmaerke-under">{firma.kortNavn}</span>
+      </div>
     <main id="indhold" tabIndex={-1}>
       {/* Hero: stor overskrift på lys baggrund, fotoet (eller videoen) i en ramme nedenunder */}
       <section className="tm-hero">
@@ -224,5 +230,6 @@ export default function ToemrerForside() {
 
       <Afslutning />
     </main>
+    </>
   );
 }

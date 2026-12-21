@@ -1,3 +1,4 @@
+import DemoRing from "./DemoRing";
 import Link from "next/link";
 import Logo from "./Logo";
 import { firma, menu } from "@/lib/toemrer";
@@ -26,8 +27,12 @@ export default function Footer() {
           <div>
             <h3>Kontakt</h3>
             <ul>
-              <li>{firma.telefon}</li>
-              <li>{firma.mail}</li>
+              <li>
+                <DemoRing telefon={firma.telefon} className="tm-footer-link" />
+              </li>
+              <li>
+                <DemoRing mail={firma.mail} className="tm-footer-link" />
+              </li>
               <li>{firma.adresse}</li>
             </ul>
           </div>

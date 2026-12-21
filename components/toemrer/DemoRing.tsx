@@ -1,30 +1,71 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import Ikon from "./Ikon";
 
-// Telefonknap. Nummeret er fiktivt, så et tryk viser en demobesked i stedet for at ringe op.
-export default function DemoRing({ telefon, className, tekst }: { telefon: string; className?: string; tekst?: string }) {
+// Telefon- og mailknap. Nummer og mail er Klippegrunds egne (Emil 21. dec.). Et tryk viser først en kort
+// besked om, at firmaet er fiktivt, og at man får fat i Emil fra Klippegrund Digital. Derfra kan man ringe eller skrive.
+export default function DemoRing({
+  telefon,
+  mail,
+  className,
+  tekst,
+}: {
+  telefon?: string;
+  mail?: string;
+  className?: string;
+  tekst?: string;
+}) {
   const [vis, setVis] = useState(false);
+  const erMail = Boolean(mail);
+  const vaerdi = mail ?? telefon ?? "";
+  const tel = erMail ? `mailto:${vaerdi}` : `tel:+45${vaerdi.replace(/\s/g, "")}`;
+
+  useEffect(() => {
+    if (!vis) return;
+    const luk = (e: KeyboardEvent) => e.key === "Escape" && setVis(false);
+    const tid = window.setTimeout(() => setVis(false), 12000);
+    window.addEventListener("keydown", luk);
+    return () => {
+      window.clearTimeout(tid);
+      window.removeEventListener("keydown", luk);
+    };
+  }, [vis]);
+
   return (
     <>
       <a
-        href={`tel:${telefon.replace(/\s/g, "")}`}
+        href={tel}
         className={className}
         onClick={(e) => {
           e.preventDefault();
           setVis(true);
-          window.setTimeout(() => setVis(false), 3500);
         }}
       >
-        <Ikon navn="telefon" size={17} />
-        <span>{tekst ?? telefon}</span>
+        <Ikon navn={erMail ? "mail" : "telefon"} size={17} />
+        <span>{tekst ?? vaerdi}</span>
       </a>
-      {vis && (
-        <div className="tm-toast" role="status">
-          Dette er en demo. Nummeret er fiktivt, så der ringes ikke op.
-        </div>
-      )}
+      {vis &&
+        createPortal(
+        <div className="tm-toast tm" role="status">
+          <p>
+            {erMail
+              ? "Det her er en demo, og firmaet findes ikke. Skriver du, går mailen til Emil fra Klippegrund Digital, som har lavet siden."
+              : "Det her er en demo, og firmaet findes ikke. Ringer du, taler du med Emil fra Klippegrund Digital, som har lavet siden."}
+          </p>
+          <div className="tm-toast-knapper">
+            <a href={tel} className="tm-toast-ring" onClick={() => setVis(false)}>
+              <Ikon navn={erMail ? "mail" : "telefon"} size={16} />
+              {erMail ? "Skriv til Emil" : `Ring ${vaerdi}`}
+            </a>
+            <button type="button" className="tm-toast-luk" onClick={() => setVis(false)}>
+              Luk
+            </button>
+          </div>
+        </div>,
+          document.body,
+        )}
     </>
   );
 }

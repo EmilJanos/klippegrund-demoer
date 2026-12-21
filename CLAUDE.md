@@ -5,7 +5,7 @@ Demosider for Klippegrund Digital. Firmaerne er fiktive. Samme regler som i `kli
 - Next.js 16 (App Router), React 19, TypeScript, ingen Tailwind.
 - Én mappe pr. demo under `app/` med eget layout og egen CSS, scoped under en rodklasse (tømrer: `.tm`).
 - Alt er skjult for søgemaskiner (`app/robots.ts`, `X-Robots-Tag` i `next.config.ts`, `robots` i metadata). Det må ikke fjernes.
-- Hver demo er tydeligt mærket som demo. Formularer sender intet, telefonknapper viser en demobesked. Ingen cookies eller sporing.
+- Hver demo er tydeligt mærket som demo. Formularer sender intet, telefonnumre er Klippegrunds eget (52 55 03 30): et tryk viser først en demobesked, og derfra kan man ringe til Emil (Emil 21. dec.). Ingen cookies eller sporing.
 - Start: `npm run dev`. Tjek: `npx tsc --noEmit` og `npx eslint app components lib`.
 
 ## Demo 1: tømrer (`/toemrer`)
