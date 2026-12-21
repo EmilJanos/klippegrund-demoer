@@ -1,4 +1,4 @@
-import { ArrowRight, Calendar, Check, Clock, Coffee, Crown, Droplet, Heart, Leaf, Menu, MessageCircle, Paintbrush, Pause, Phone, Play, Scissors, Sparkles, Star, Users, X, type LucideIcon } from "lucide-react";
+import { ArrowRight, Calendar, Check, Clock, Coffee, Crown, Droplet, Heart, Leaf, Mail, Menu, MessageCircle, Paintbrush, Pause, Phone, Play, Scissors, Sparkles, Star, Users, X, type LucideIcon } from "lucide-react";
 
 const ikoner = {
   pil: ArrowRight,
@@ -10,6 +10,7 @@ const ikoner = {
   draabe: Droplet,
   hjerte: Heart,
   blad: Leaf,
+  mail: Mail,
   menu: Menu,
   samtale: MessageCircle,
   pensel: Paintbrush,

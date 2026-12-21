@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Logo from "./Logo";
 import { aabningstider, firma, menu } from "@/lib/frisoer";
+import DemoRing from "./DemoRing";
 
 export default function Footer() {
   return (
@@ -15,9 +16,9 @@ export default function Footer() {
           <p>
             {firma.adresse}
             <br />
-            {firma.telefon}
+            <DemoRing telefon={firma.telefon} className="fr-demolink" />
             <br />
-            {firma.mail}
+            <DemoRing mail={firma.mail} className="fr-demolink" />
           </p>
         </div>
         <div>

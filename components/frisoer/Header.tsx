@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import Logo from "./Logo";
 import Ikon from "./Ikon";
-import DemoKnap from "./DemoKnap";
+import DemoRing from "./DemoRing";
 import { firma, menu } from "@/lib/frisoer";
 
 export default function Header() {
@@ -38,10 +38,7 @@ export default function Header() {
             ))}
           </nav>
           <div className="fr-header-hoejre">
-            <DemoKnap className="fr-rundknap" besked="Dette er en demo. Nummeret er fiktivt, så der ringes ikke op.">
-              <Ikon navn="telefon" size={17} />
-              <span className="fr-skjult">Ring {firma.telefon}</span>
-            </DemoKnap>
+            <DemoRing telefon={firma.telefon} className="fr-rundknap" tekst={`Ring ${firma.telefon}`} kunIkon />
             <Link href="/frisoer/book" className="fr-knap fr-knap-lille">
               Book tid
             </Link>

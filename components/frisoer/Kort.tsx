@@ -15,7 +15,7 @@ export default function Kort() {
       </g>
       {/* Klostergade fremhævet */}
       <path className="fr-kort-gade" d="M-10 180 610 150" fill="none" stroke="#d1ad72" strokeWidth="2.5" strokeDasharray="1" pathLength="1" />
-      <text x="70" y="168" className="fr-kort-tekst" transform="rotate(-2.8 70 168)">
+      <text x="70" y="168" className="fr-kortgrafik-tekst" transform="rotate(-2.8 70 168)">
         KLOSTERGADE
       </text>
       {/* nålen */}

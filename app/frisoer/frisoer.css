@@ -2112,7 +2112,7 @@ body:has(.fr) {
   height: auto;
 }
 
-.fr-kort-tekst {
+.fr-kortgrafik-tekst {
   font: 600 11px var(--brod);
   letter-spacing: 3px;
   fill: #ecd7a8;
@@ -2613,13 +2613,6 @@ body:has(.fr) {
 }
 
 /* Prislisten: Opsætning og Herre & skæg viser den øverste del af fotoet, så hele håret ses */
-.fr-pris-foto-opsaetning > img {
-  object-position: 50% 12%;
-}
-
-.fr-pris-foto-herre > img {
-  object-position: 50% 8%;
-}
 
 /* Salonfotoet under Om salonen er større på pc */
 @media (min-width: 761px) {
@@ -2888,9 +2881,6 @@ body:has(.fr) {
 }
 
 /* Prislisten: klip-fotoet har fået luft over håret og vises fra toppen, så luften kommer med (Emil 26. nov.) */
-.fr-pris-foto-klip > img {
-  object-position: 50% 0;
-}
 
 /* ---------- Læsbarhed (Emil 26. nov.) ----------
    Teksten var for lille og svær at læse oven på det lyse prikmønster.
@@ -2942,4 +2932,111 @@ html:has(.fr) {
   inset: 0 0 -240px;
   transform: translate3d(0, calc(var(--bg-y, 0) * -240px), 0);
   will-change: transform;
+}
+
+/* Telefon og mail er Klippegrunds egne (Emil 21. dec.). Et tryk viser en demobesked med knap til at ringe eller skrive */
+.fr-demolink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.fr-demolink svg {
+  color: var(--guld);
+}
+
+.fr-demolink:hover span {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.fr-toast-demo {
+  width: min(420px, calc(100% - 32px));
+  line-height: 1.5;
+}
+
+.fr-toast-demo p {
+  margin: 0;
+}
+
+.fr-toast-knapper {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.fr-toast-ring {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #e9cf9c, #c39a5e);
+  color: #14110e;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.fr-toast-luk {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+/* Mobil (design council 21. dec.): bookingknappen i bunden glider først frem, når heroens knapper er væk,
+   og gemmer sig ved afslutningsfeltet og sidefoden (BundKnap.tsx). Heroens foto står øverst, så ansigtet
+   og videoen er det første, man ser */
+@media (max-width: 900px) {
+  .fr-bundknap {
+    transition:
+      opacity 0.3s var(--ud),
+      transform 0.3s var(--ud);
+  }
+
+  .fr-bundknap-skjult {
+    opacity: 0;
+    transform: translateY(16px);
+    pointer-events: none;
+  }
+
+  .fr-hero {
+    padding-top: 12px;
+  }
+
+  .fr-hero-medie {
+    order: -1;
+    width: min(78%, 360px);
+    margin: 0 auto 4px;
+  }
+
+  .fr-hero-medie .fr-billede {
+    aspect-ratio: 4 / 4.1;
+  }
+
+  .fr-hero-kort {
+    left: -14px;
+    bottom: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fr-bundknap {
+    transition: none;
+  }
+}
+
+/* Farvefotoet på Behandlinger: kundens ansigt står til højre i billedet */
+.fr-pris-foto-farve > img {
+  object-position: 80% 40%;
 }
