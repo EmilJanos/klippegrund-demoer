@@ -20,7 +20,7 @@ export default function Medie({ foto, video, alt, prioritet }: Props) {
   const src = fotoSti(foto);
   const stille = src ? (
     // eslint-disable-next-line @next/next/no-img-element
-    <img className="sl-medie" src={src} alt={alt} loading={prioritet ? "eager" : "lazy"} decoding="async" />
+    <img className="sl-medie" src={src} alt={alt} loading={prioritet ? "eager" : "lazy"} fetchPriority={prioritet ? "high" : undefined} decoding={prioritet ? "sync" : "async"} />
   ) : (
     <div className="sl-medie sl-ph" role="img" aria-label={alt}><span>{video ?? foto}</span></div>
   );

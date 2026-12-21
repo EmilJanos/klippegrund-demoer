@@ -115,12 +115,12 @@ export default function Forside() {
       {/* 7. Book bord og åbningstider */}
       <section className="sl-bord">
         <figure className="sl-bord-foto" data-vis="gardin">
-          <div className="sl-ramme-billede"><Medie foto="bord.jpg" alt="Et bord dækket til to med and, en kobbergryde med sky, brød og rødvin" /></div>
+          <div className="sl-ramme-billede"><Medie foto="kom-sulten.jpg" alt="Et bord dækket til to med stearinlys, surdejsbrød og pisket smør, lige før gæsterne kommer" /></div>
         </figure>
         <div className="sl-bord-tekst">
           <p className="sl-overlinje" data-vis>Book bord</p>
           <h2 data-vis>Kom <em>sulten</em></h2>
-          <p data-vis>{firma.pladser} pladser. Selskaber over 8 personer: skriv til os.</p>
+          <p data-vis>{firma.pladser} pladser og borde til op til 6 personer. Er I flere, så skriv til os, så ser vi, om vi kan finde plads til jer.</p>
           <table data-vis>
             <tbody>
               {tider.map((t) => (

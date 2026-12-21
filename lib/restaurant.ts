@@ -5,8 +5,8 @@ export const firma = {
   navn: "Saltlys",
   by: "Aarhus",
   adresse: "Saltgade 7, 8000 Aarhus C",
-  telefon: "86 00 00 00",
-  mail: "bord@saltlys.dk",
+  telefon: "52 55 03 30",
+  mail: "support@klippegrund.dk",
   pladser: 24,
 };
 
@@ -24,22 +24,26 @@ export const hero = {
 
 export const aerlig = "Vi holder af velfyldte tallerkener, god sovs og menneskerne omkring bordet. Her laver vi mad med omhu, og du går mæt og veltilpas fra bordet.";
 
-export const retter = [
+// foto bruges på forsiden, menuFoto på Menu, så samme foto ikke står to steder (design council 21. dec.)
+export const retter: { id: string; gruppe: string; form: string; navn: string; foto: string; menuFoto?: string; alt: string; menuAlt?: string; tekst: string }[] = [
   {
     id: "havet", gruppe: "Havet", form: "blomme", navn: "Kammusling, rejer & kaviar",
-    foto: "ret-havet.jpg",
+    foto: "ret-havet.jpg", menuFoto: "menu-havet.jpg",
+    menuAlt: "Kammusling, rejer, agurk og kaviar i en dyb stentøjsskål på et mørkt træbord",
     alt: "Kammusling med håndpillede rejer, radiser, agurk, grøn urtesauce og rugbrødschips",
     tekst: "Kammusling med håndpillede rejer, radiser og agurk. Vi serverer den med grøn urtesauce, en skefuld kaviar og sprøde rugbrødschips.",
   },
   {
     id: "haven", gruppe: "Haven", form: "blomme", navn: "Grillet spidskål & Alba-trøffel",
-    foto: "ret-haven.jpg",
+    foto: "ret-haven.jpg", menuFoto: "menu-haven.jpg",
+    menuAlt: "Grillet spidskål med hasselnødder, rosenkål, brunede kartofler, æble og brunet smør på en mørk tallerken",
     alt: "Grillet spidskål med rosenkål, brunede kartofler, æble og brunet smør",
     tekst: "Vi griller spidskålen, til kanterne tager farve. Rosenkål, brunede kartofler og æble fylder tallerkenen, og ved bordet hælder vi brunet smør over og river hvid Alba-trøffel på.",
   },
   {
     id: "marken", gruppe: "Marken", form: "blomme", navn: "Andebryst, rødkål & brunede kartofler",
-    foto: "ret-marken.jpg",
+    foto: "ret-marken.jpg", menuFoto: "menu-marken.jpg",
+    menuAlt: "Skiver af andebryst med rødkål, brunede kartofler, sky og kirsebær på en lys tallerken",
     alt: "Andebryst med sprødt skind, rødkål, brunede kartofler, blank sky og kirsebær",
     tekst: "En af husets to signaturretter: andebryst med sprødt skind, rødkål med lagret balsamico fra Modena, brunede kartofler, blank sky og kirsebær. Alt det, vi holder af ved en dansk julemiddag, serveret med omhu og rigeligt på tallerkenen.",
   },
@@ -47,7 +51,7 @@ export const retter = [
     id: "det-soede", gruppe: "Det søde", form: "blomme", navn: "Hvid chokoladeis, ribs & marengs",
     foto: "ret-soede.jpg",
     alt: "Hvid chokoladeis med ribs, ribscoulis, rabarberperler, brændt marengs og chokoladecrumble",
-    tekst: "Hvid chokoladeis med ribs, ribscoulis, rabarberperler, brændt marengs og chokoladecrumble. Vi serverer også crème brûlée med hindbær og brænder sukkeret ved bordet.",
+    tekst: "Hvid chokoladeis med ribs, ribscoulis, rabarberperler, brændt marengs og chokoladecrumble.",
   },
 ];
 
