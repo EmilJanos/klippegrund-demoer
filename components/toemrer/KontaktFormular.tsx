@@ -62,7 +62,8 @@ export default function KontaktFormular({ emner, forvalgt }: { emner: string[]; 
   }
 
   return (
-    <form className="tm-formular" noValidate onSubmit={send}>
+    // method="post" (Shield-test 29. dec.): uden JavaScript må indtastningerne ikke havne i adressen.
+    <form className="tm-formular" method="post" noValidate onSubmit={send}>
       <fieldset className="tm-emner tm-emnemenu" ref={menuRef}>
         <legend id="tm-emne-titel">Hvad drejer det sig om?</legend>
         <button
